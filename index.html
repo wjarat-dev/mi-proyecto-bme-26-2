@@ -189,6 +189,37 @@ footer b{color:#fff;font-weight:600;font-size:1.05rem}
 footer .num{color:#ff8b9a;font-size:.9rem}
 footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mono);font-size:.78rem}
 @media(max-width:560px){.erow{grid-template-columns:3.8rem minmax(0,1fr) 4.6rem;gap:.4rem}.kpi b{font-size:1.25rem}}
+
+/* ---------- diagrama de flujo ---------- */
+.fig{background:var(--paper);border:1px solid var(--ink);padding:1rem}
+.fig .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig .scroll svg{display:block;min-width:920px;width:100%;height:auto}
+.pn rect{fill:#fff;stroke:#0d0d0d;stroke-width:2}
+.pn.add rect{stroke:#c8102e;stroke-dasharray:6 4}
+.pn text{font:600 13px var(--sans);fill:#0d0d0d;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pn{cursor:pointer}
+.pn:hover rect{fill:#f8e6e9}
+.pn.sel rect{fill:#0d0d0d;stroke-dasharray:none}
+.pn.sel text{fill:#fff}
+.pn.off{opacity:.3}
+.pe{fill:none;stroke:#0d0d0d;stroke-width:2}
+.pe.dash{stroke:#999;stroke-dasharray:6 5}
+.pe.off{opacity:.2}
+.pc{cursor:pointer}
+.pc rect{stroke:#fff;stroke-width:1.5}
+.pc text{font:500 11px var(--mono);fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.pc.sel rect{stroke:#0d0d0d;stroke-width:3}
+.pc.off{opacity:.3}
+.pl{font:12px var(--sans);fill:#4a4742;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.alt .fig .pl{stroke:var(--paper)}
+.info{margin-top:1rem;background:#fff;border:1px solid var(--ink);border-left:6px solid var(--red);padding:.9rem 1.2rem}
+.info h3{font-weight:800;font-size:1.05rem;margin:0 0 .2rem}
+.info p{margin:.3rem 0}
+.info .num{font-size:.88rem;color:var(--red-d)}
+.info .add{font-size:.72rem;font-weight:600;color:var(--red);border:1px solid var(--red);padding:0 .35rem;margin-left:.5rem;vertical-align:middle}
+.info table{border-collapse:collapse;margin-top:.4rem;font-size:.85rem}
+.info td,.info th{padding:.15rem .9rem .15rem 0;text-align:left;font-weight:400}
+.info td{font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -196,15 +227,15 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 
 <header class="top">
   <a class="brand" href="#inicio">
-    <i></i>balance_materia_energia_AM
+    <i></i>balance_materia_energia_AMrevis
   </a>
   <nav class="links" id="links" aria-label="Secciones">
-    <a href="#resumen">Resumen</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación</a><a href="#archivos">Archivos</a>
+    <a href="#resumen">Resumen</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación</a><a href="#archivos">Archivos</a>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menú">
-  <a href="#resumen">Resumen</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación final</a><a href="#archivos">Archivos</a>
+  <a href="#resumen">Resumen</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación final</a><a href="#archivos">Archivos</a>
 </nav>
 
 <main>
@@ -230,10 +261,32 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
   </div>
 </section>
 
-<!-- ================= DASHBOARD ================= -->
-<section class="band alt" id="dashboard">
+<section class="band alt" id="diagrama">
   <div class="wrap">
-    <p class="tag"><b>02</b>Tablero de cálculo</p>
+    <p class="tag"><b>02</b>Diagrama de flujo</p>
+    <h2>Diagrama de flujo de la planta</h2>
+    <p class="lead">El borde continuo marca los equipos de la especificación; el borde rojo discontinuo, los siete que el informe añade para que el proceso sea operable. Pulsa un equipo o el rótulo de una corriente. Los datos corresponden al escenario activo en el tablero de cálculo.</p>
+    <div class="fig">
+      <div class="scroll"><svg id="pfd" viewBox="0 -10 1190 470" role="img" aria-label="Diagrama de flujo de la planta de anhídrido maleico"></svg></div>
+      <div class="lg" style="margin-top:.7rem">
+        <span><i style="background:#0d0d0d"></i>Corriente gaseosa</span>
+        <span><i style="background:#c8102e"></i>Corriente líquida</span>
+        <span><i style="background:#6b6b6b"></i>Sólido o corriente nula</span>
+        <span><i style="border:2px dashed #c8102e;background:none;width:14px;height:10px"></i>Equipo añadido</span>
+      </div>
+      <p class="hint">La Corriente 9 (carga inicial de DBP) no figura: en régimen permanente la reposición es nula. En pantallas pequeñas, desliza el diagrama horizontalmente.</p>
+    </div>
+    <div class="info" id="pfdInfo" aria-live="polite">
+      <h3>Selecciona un equipo o una corriente</h3>
+      <p>El aire y el n-butano entran por el MIXER; R-1 convierte el hidrocarburo, C-1 absorbe el anhídrido maleico en DBP y C-2 lo separa a vacío. El gas restante pasa por S-1 y por el tren de cola hasta el oxidador.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="band" id="dashboard">
+  <div class="wrap">
+    <p class="tag"><b>03</b>Tablero de cálculo</p>
     <h2>¿Qué pasa si cambia un parámetro?</h2>
     <p class="lead">Es el mismo modelo del informe y del Excel, programado en esta página. Al mover un control se recalcula todo y cada indicador se compara con el caso base.</p>
 
@@ -305,9 +358,9 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
   </div>
 </section>
 
-<section class="band" id="avances">
+<section class="band alt" id="avances">
   <div class="wrap">
-    <p class="tag"><b>03</b>Avances</p>
+    <p class="tag"><b>04</b>Avances</p>
     <h2>Avances del proyecto</h2>
     <div class="link-card reveal" style="margin-top:1.2rem">
       <div><h3>Carpeta con los avances</h3></div>
@@ -316,22 +369,22 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
   </div>
 </section>
 
-<section class="band alt" id="sustentacion">
+<section class="band" id="sustentacion">
   <div class="wrap">
-    <p class="tag"><b>04</b>Sustentación final</p>
+    <p class="tag"><b>05</b>Sustentación final</p>
     <h2>Sustentación en video</h2>
     <div class="video reveal" id="video" style="margin-top:1.2rem"></div>
   </div>
 </section>
 
-<section class="band" id="archivos">
+<section class="band alt" id="archivos">
   <div class="wrap">
-    <p class="tag"><b>05</b>Archivos</p>
+    <p class="tag"><b>06</b>Archivos</p>
     <h2>Memoria de cálculo y hoja de Excel</h2>
     <div class="files" style="margin-top:1.2rem">
-      <a class="file reveal" href="balance_materia_energia_AM.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Memoria de cálculo</b><small>balance_materia_energia_AM.pdf</small></span></a>
+      <a class="file reveal" href="PROYECTO_BME_terminado.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Memoria de cálculo</b><small>PROYECTO_BME_terminado.pdf</small></span></a>
       <a class="file reveal" href="balance_materia_energia_AM.xlsx" download><span class="ic">XLSX</span><span><b>Hoja de cálculo</b><small>balance_materia_energia_AM.xlsx</small></span></a>
-      <a class="file reveal" href="balance_materia_energia_AM.tex" target="_blank" rel="noopener"><span class="ic">TEX</span><span><b>Código LaTeX</b><small>balance_materia_energia_AM.tex</small></span></a>
+      <a class="file reveal" href="balance_materia_energia_AMrevis.tex" target="_blank" rel="noopener"><span class="ic">TEX</span><span><b>Código LaTeX</b><small>balance_materia_energia_AMrevis.tex</small></span></a>
     </div>
   </div>
 </section>
@@ -343,7 +396,7 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
       <div class="who"><b>Wilfredo Stefano Jara Ticona</b><span class="num">20244794K</span></div>
       <div class="who"><b>Moreno Cisneros Emerson Renildo</b></div>
     </div>
-    <small>balance_materia_energia_AM</small>
+    <small>balance_materia_energia_AMrevis</small>
   </div>
 </footer>
 
@@ -573,6 +626,8 @@ function run(pp){
   const Tad=solveT(outFlow.H,c19);
   S['19']={ph:'G',T:p.ToxOut,P:1.013,c:c19,H:Hgas(c19,p.ToxOut)};
   E.OX={Q:S['19'].H-outFlow.H,Tad};
+  E.OX.Qhi=Math.max(0,outFlow.H-Hgas(c19,Math.max(p.ToxOut,150)));
+  E.IC2.Qhi=Math.max(0,S['4'].H-Hgas(c4,Math.max(p.T5,150)));
 
   /* ----- globales ----- */
   const gas=['0','1A','1B','2','3','4','5','11','12','12A','12B','14','19','15'];
@@ -691,7 +746,7 @@ const base=run(DEFS);
 /* ---------- indicadores ---------- */
 function kpis(o){
   const E=o.E,S=o.S;
-  const rec=-(E.R1.Q+E.IC2.Q+E.OX.Q), dem=E.IC1.Q+E.C2.Qreb;
+  const rec=-E.R1.Q+E.IC2.Qhi+E.OX.Qhi, dem=E.IC1.Q+E.C2.Qreb;
   return {
     amKg:S['7'].MAl*AM.SP.MA.M, amKmol:S['7'].MAl, Y:o.p.X*o.p.S*o.p.eta,
     qR1:-kW(E.R1.Q), wTot:kW(o.glob.sumW), rec:kW(rec), dem:kW(dem), net:kW(rec-dem),
@@ -703,7 +758,7 @@ const KDEF=[
   ['Y','Rendimiento global Y',fY,'mol AM / mol C₄H₁₀',1],
   ['qR1','Calor cedido por R-1',v=>fmt(v,0),'kW al baño de sales',0],
   ['wTot','Potencia de compresión',v=>fmt(v,0),'kW (B-1 + K-1)',-1],
-  ['rec','Calor recuperable',v=>fmt(v,0),'kW (R-1 + IC-2 + oxidador)',1],
+  ['rec','Calor recuperable a más de 150 °C',v=>fmt(v,0),'kW (R-1 + IC-2 + oxidador)',1],
   ['dem','Demanda térmica',v=>fmt(v,0),'kW (IC-1 + rehervidor)',-1]
 ];
 function delta(cur,bas,good){
@@ -837,7 +892,7 @@ function renderEn(o){
   const k=kpis(o),kb=kpis(base);
   $('#egrid').innerHTML=[
     ['Calor retirado total',fmt(k.qTot,0)+' kW'],['Trabajo total',fmt(k.wTot,0)+' kW'],
-    ['Calor recuperable a T útil',fmt(k.rec,0)+' kW'],['Demanda (IC-1 + rehervidor)',fmt(k.dem,0)+' kW'],
+    ['Calor recuperable a más de 150 °C',fmt(k.rec,0)+' kW'],['Calor de IC-2 por debajo de 150 °C',fmt(kW(-o.E.IC2.Q-o.E.IC2.Qhi),0)+' kW'],['Demanda (IC-1 + rehervidor)',fmt(k.dem,0)+' kW'],
     ['Balance neto de vapor',(k.net>=0?'+':'−')+fmt(Math.abs(k.net),0)+' kW'],['Aproximaciones en E-5',o.p.withE5?fmt(o.E.E5.approachHot,1)+' K / '+fmt(o.E.E5.approachCold,1)+' K':'sin E-5']
   ].map(a=>'<div class="mini"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('');
   let t='<thead><tr><th>Equipo</th><th class="l">Entra → sale</th><th>Q (MJ/h)</th><th>Q (kW)</th><th>W (MJ/h)</th><th>W (kW)</th><th class="l">Servicio</th></tr></thead><tbody>';
@@ -898,13 +953,13 @@ function renderC3(o){
     ['L(R) = c₀ + c₁·R','c₀ = '+fmt(L.c0,3)+' · c₁ = '+fmt(L.c1,4)],
     ['Raíz algebraica R*',fmt(Rr,3)+' kmol/h'],
     ['Cota de oxígeno R ≤',fmt(Rm,3)+' kmol/h'],
-    ['O₂ a la salida de R-1 con R*',fmt(L.O2atRoot,1)+' kmol/h'+(okRoot?'':' → inadmisible')]
+    ['O₂ a la salida de R-1 si R = R*',fmt(L.O2atRoot,1)+' kmol/h'+(okRoot?'':' (no físico: R* se descarta)')]
   ].map(a=>'<div class="mini"><small>'+a[0]+'</small><b style="font-size:1rem">'+a[1]+'</b></div>').join('');
 }
 
 /* ---------- escenarios ---------- */
 function renderEsc(){
-  let h='<thead><tr><th class="l">Escenario</th><th>AM (kg/h)</th><th>Y</th><th>Q R-1 (kW)</th><th>Compresión (kW)</th><th>Recuperable (kW)</th><th>Demanda (kW)</th><th>Δ AM</th><th>Δ compresión</th></tr></thead><tbody>';
+  let h='<thead><tr><th class="l">Escenario</th><th>AM (kg/h)</th><th>Y</th><th>Q R-1 (kW)</th><th>Compresión (kW)</th><th>Recuperable &gt; 150 °C (kW)</th><th>Demanda (kW)</th><th>Δ AM</th><th>Δ compresión</th></tr></thead><tbody>';
   const kb=kpis(base);
   PRESETS.forEach(p=>{
     const s=Object.assign({},DEFS,p.o),k=kpis(run(s));
@@ -924,47 +979,49 @@ function atomsOf(o,keys){
 }
 function checks(o){
   const L=[],p=o.p,S=o.S,E=o.E;
-  const add=(g,t,val,exp,st,x)=>L.push({g,t,val,exp,st,x});
+  const add=(g,t,val,cond,st,x)=>L.push({g,t,val,cond,st,x});
   const ai=atomsOf(o,['0','1B']),ao=atomsOf(o,['6','14','16','17']);
-  ['C','H','O','N'].forEach(el=>{const d=ai[el]-ao[el];add('Materia','Balance atómico de '+el,fmt(d,6)+' kmol/h','0',Math.abs(d)<1e-6?'ok':'bad')});
+  ['C','H','O','N'].forEach(el=>{const d=ai[el]-ao[el];add('Cierres de materia','Balance atómico de '+el,fmt(d,6)+' kmol/h','debe ser 0',Math.abs(d)<1e-6?'ok':'bad')});
   const Win=o.mass('0')+o.mass('1B')+o.W.W10,Wout=o.mass('6')+o.mass('14')+(S['16']?o.mass('16'):0)+o.mass('17');
   const A=AM.SP,dM1=A.B.M+3.5*A.O.M-A.MA.M-4*A.W.M,dM2=A.B.M+6.5*A.O.M-4*A.C.M-5*A.W.M,pred=o.xi1*dM1+o.xi2*dM2;
-  add('Materia','Cierre másico explicado por las masas molares','Δ = '+fmt(Win-Wout,4)+' kg/h','predicho '+fmt(pred,4),Math.abs(Win-Wout-pred)<1e-6?'ok':'bad','Las masas molares de la especificación no conservan exactamente la masa en las reacciones.');
-  add('Materia','O₂ no negativo a la salida de R-1',fmt(o.S['4'].c.O,3)+' kmol/h','≥ 0',o.S['4'].c.O>=0?'ok':'bad');
+  add('Cierres de materia','Cierre másico explicado por las masas molares','Δ = '+fmt(Win-Wout,4)+' kg/h','debe igualar '+fmt(pred,4)+' kg/h',Math.abs(Win-Wout-pred)<1e-6?'ok':'bad','Nótese que las masas molares de la especificación no conservan exactamente la masa en las reacciones (Paso 6).');
+  add('Cierres de materia','O₂ no negativo a la salida de R-1',fmt(o.S['4'].c.O,3)+' kmol/h','debe ser ≥ 0',o.S['4'].c.O>=0?'ok':'bad');
   const c12=S['12'].c,F12=AM.nTot(c12),pB=c12.B/F12*p.Pc3;
-  add('Materia','n-butano subsaturado en C-3 (R = 0)','p/P^sat = '+fmt(pB/o.loop.PsB,4),'< 1',pB<o.loop.PsB?'ok':'bad');
-  const pw12=c12.W/F12*p.P12,ps45=AM.psatW(p.T5);
-  add('Materia','Agua sin condensar antes de S-1 / K-1',fmt(pw12,4)+' bar','< '+fmt(ps45,4)+' bar',pw12<ps45?'ok':'warn','Si el agua condensa a esta presión y temperatura, la hipótesis de fase única de la especificación no se cumple.');
-  add('Energía','Cierre energético global','residuo '+fmt(o.glob.resid,6)+' MJ/h','0',Math.abs(o.glob.resid)<0.01?'ok':'bad','ΣĤ salida − ΣĤ entrada = ΣQ + ΣW.');
-  add('Energía','Residuo adiabático del MIXER',fmt(E.MIX.Q,6)+' MJ/h','0',Math.abs(E.MIX.Q)<0.01?'ok':'bad');
-  add('Energía','Residuo adiabático de C-1',fmt(E.C1.Q,6)+' MJ/h','0',Math.abs(E.C1.Q)<0.01?'ok':'bad');
-  add('Energía','Residuo de entropía de B-1',fmt(o.B1.entResid,8)+' MJ/K·h','0',Math.abs(o.B1.entResid)<1e-5?'ok':'bad');
-  if(o.K1)add('Energía','Residuo de entropía de K-1',fmt(o.K1.entResid,8)+' MJ/K·h','0',Math.abs(o.K1.entResid)<1e-5?'ok':'bad');
+  add('Cierres de materia','n-butano subsaturado en C-3, de modo que R = 0','p/P^sat = '+fmt(pB/o.loop.PsB,4),'debe ser < 1',pB<o.loop.PsB?'ok':'bad','Si p/P^sat ≥ 1 el n-butano condensa y el lazo de reciclo debe resolverse de nuevo (Paso 5).');
+  add('Cierres de energía','Cierre energético global','residuo '+fmt(o.glob.resid,6)+' MJ/h','debe ser 0',Math.abs(o.glob.resid)<0.01?'ok':'bad','ΣĤ de salida − ΣĤ de entrada = ΣQ + ΣW, sin P-1 (Paso 12).');
+  add('Cierres de energía','Residuo adiabático del MIXER',fmt(E.MIX.Q,6)+' MJ/h','debe ser 0',Math.abs(E.MIX.Q)<0.01?'ok':'bad');
+  add('Cierres de energía','Residuo adiabático de C-1',fmt(E.C1.Q,6)+' MJ/h','debe ser 0',Math.abs(E.C1.Q)<0.01?'ok':'bad');
+  add('Cierres de energía','Residuo de entropía de B-1',fmt(o.B1.entResid,8)+' MJ/(K·h)','debe ser 0',Math.abs(o.B1.entResid)<1e-5?'ok':'bad');
+  if(o.K1)add('Cierres de energía','Residuo de entropía de K-1',fmt(o.K1.entResid,8)+' MJ/(K·h)','debe ser 0',Math.abs(o.K1.entResid)<1e-5?'ok':'bad');
   const out=S['14'],c19=S['19'].c;
-  add('Energía','T adiabática del oxidador',fmt(E.OX.Tad,1)+' °C','H(Tad) = H(14)',Math.abs(AM.Hgas(c19,E.OX.Tad)-out.H)<1e-3?'ok':'bad');
-  if(p.withE5)add('Energía','Aproximaciones mínimas en E-5',fmt(Math.min(E.E5.approachHot,E.E5.approachCold),1)+' K','≥ 10 K',Math.min(E.E5.approachHot,E.E5.approachCold)>=10?'ok':'warn');
-  // advertencias de diseño
-  add('Diseño','Alimentación frente al LII del n-butano',fmt(p.yB*100,2)+' % mol','≤ 1.8 %',p.yB*100<=1.8+1e-9?'ok':'warn','El LII ambiental es 1.8 % vol y baja con la temperatura; a 2.0 % se requieren enclavamientos y análisis en línea.');
+  add('Cierres de energía','Temperatura adiabática del oxidador',fmt(E.OX.Tad,1)+' °C','H(T_ad) = H(Corriente 14)',Math.abs(AM.Hgas(c19,E.OX.Tad)-out.H)<1e-3?'ok':'bad');
+  if(p.withE5){const ap=Math.min(E.E5.approachHot,E.E5.approachCold);add('Cierres de energía','Aproximaciones mínimas en E-5',fmt(ap,1)+' K','≥ 10 K',ap>=10?'ok':'bad');}
+  // premisas de diseño que el informe declara
+  add('Premisas de diseño','Alimentación frente al LII del n-butano',fmt(p.yB*100,2)+' % mol','≤ 1.8 % mol para quedar bajo el LII',p.yB*100<=1.8+1e-9?'ok':'warn','El LII ambiental es 1.8 % vol y desciende con la temperatura. A 2.0 % el informe exige análisis en línea y enclavamientos (Sección VII, seguridad por inflamabilidad).');
   const pAM=o.xi1/AM.nTot(S['5'].c)*1.5,psAM=AM.antP(AM.K.ant.MA,p.T5+273.15),dew=AM.antT(AM.K.ant.MA,pAM)-273.15;
-  add('Diseño','AM sin desublimar en IC-2 (corriente 5)','p/P^sat = '+fmt(pAM/psAM,1)+' · rocío '+fmt(dew,1)+' °C','< 1',pAM<psAM?'ok':'warn','Con la presión de la corriente 5 (1.5 bar) el AM está sobresaturado a la salida de IC-2; la fase única es una idealización de la especificación.');
+  add('Premisas de diseño','Fase única a la salida de IC-2 (Corriente 5)','p/P^sat = '+fmt(pAM/psAM,1)+' · rocío '+fmt(dew,1)+' °C','p < P^sat',pAM<psAM?'ok':'warn','La especificación impone fase única (Paso 9). A 1.5 bar el AM supera su saturación; si desublimara, IC-2 retiraría '+fmt(o.xi1*AM.K.dHsub,1)+' MJ/h adicionales.');
+  const F11=AM.nTot(S['11'].c),pA11=S['11'].c.MA/F11*1.3;
+  add('Premisas de diseño','Retención total del AM en S-1','p = '+pA11.toExponential(1)+' bar frente a P^sat = '+psAM.toExponential(1)+' bar','p ≥ P^sat a '+fmt(p.T5,0)+' °C',pA11>=psAM?'ok':'warn','A la temperatura de S-1 el AM está subsaturado; retenerlo exige enfriar, y entonces condensa agua. La retención total es una idealización de la especificación (Paso 9).');
+  const pw=Math.max(c12.W/F12*p.P12,S['11'].c.W/F11*1.3),ps45=AM.psatW(p.T5);
+  add('Premisas de diseño','Agua sin condensar antes de K-1',fmt(pw,4)+' bar','p < P^sat = '+fmt(ps45,4)+' bar',pw<ps45?'ok':'warn','Si el agua condensara a esa presión y temperatura, la hipótesis de gas en una sola fase en S-1 y K-1 dejaría de cumplirse.');
   const Tk=p.Tc3+273.15;
-  add('Diseño','Antoine del n-butano en la T de C-3',fmt(Tk,1)+' K','272.66–425 K',(Tk>=272.66&&Tk<=425)?'ok':'warn');
-  add('Diseño','Antoine del AM en la T de IC-2',fmt(p.T5+273.15,1)+' K','317–475 K',(p.T5+273.15>=317&&p.T5+273.15<=475)?'ok':'warn');
-  add('Diseño','C<sub>p</sub> del DBP (medido hasta 360 K)',fmt(p.Tbot+273.15,1)+' K','≤ 360 K',p.Tbot+273.15<=360?'ok':'warn','Se supone constante y se extrapola hasta la temperatura de fondo de C-2.');
+  add('Premisas de diseño','Antoine del n-butano en la T de C-3',fmt(Tk,1)+' K','dentro de 272.66–425 K',(Tk>=272.66&&Tk<=425)?'ok':'warn');
+  add('Premisas de diseño','Antoine del AM en la T de IC-2',fmt(p.T5+273.15,1)+' K','dentro de 317–475 K',(p.T5+273.15>=317&&p.T5+273.15<=475)?'ok':'warn');
+  add('Premisas de diseño','Cp del DBP, medido hasta 360 K',fmt(p.Tbot+273.15,1)+' K','≤ 360 K',p.Tbot+273.15<=360?'ok':'warn','Se supone constante y se extrapola desde 360 K hasta la temperatura de fondo de C-2 (Sección III y Limitaciones).');
   return L;
 }
 function renderVer(o){
   const L=checks(o);
-  const n={ok:0,warn:0,bad:0};L.forEach(c=>n[c.st]++);
-  const lab={ok:'CONFORME',warn:'ADVERTENCIA',bad:'REVISAR'};
-  let h='<h3>'+n.ok+' de '+L.length+' comprobaciones conformes'+(n.warn?' · '+n.warn+(n.warn>1?' advertencias':' advertencia'):'')+(n.bad?' · '+n.bad+' por revisar':'')+'</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Las advertencias del caso base son limitaciones que el informe ya reconoce (LII, desublimación en IC-2, Cp del DBP). Las comprobaciones de datos contra NIST están en la hoja <i>Verificacion</i> del Excel.</p>';
+  const C=L.filter(c=>c.g.startsWith('Cierres')),P=L.filter(c=>c.g.startsWith('Premisas'));
+  const okC=C.filter(c=>c.st==='ok').length,okP=P.filter(c=>c.st==='ok').length;
+  const lab={ok:'CONFORME',warn:'PREMISA',bad:'REVISAR'};
+  let h='<h3>Cierres: '+okC+' de '+C.length+' conformes · Premisas de diseño: '+(P.length-okP)+(P.length-okP===1?' idealización declarada':' idealizaciones declaradas')+' en el informe y '+okP+' de '+P.length+' condiciones de validez cumplidas</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Un cierre debe dar cero: si falla, hay un error de cálculo. Una premisa es una hipótesis que el informe adopta y declara; si no se cumple, el balance sigue cerrando, pero el equipo real se comportaría de otro modo. Las comprobaciones de datos contra el NIST están en la hoja <i>Verificacion</i> del Excel.</p>';
   let g='';
   L.forEach(c=>{
     if(c.g!==g){g=c.g;h+='<div class="chead">'+g+'</div>'}
-    h+='<div class="chk"><span class="st '+c.st+'">'+lab[c.st]+'</span><span>'+c.t+'</span><span class="v">'+c.val+'</span>'+(c.x?'<span class="x">'+c.x+(c.exp?' Esperado: '+c.exp+'.':'')+'</span>':'')+'</div>';
+    h+='<div class="chk"><span class="st '+c.st+'">'+lab[c.st]+'</span><span>'+c.t+'</span><span class="v">'+c.val+'</span><span class="x">Condición: '+c.cond+'.'+(c.x?' '+c.x:'')+'</span></div>';
   });
   $('#vbox').innerHTML=h;
-  return n;
 }
 
 /* ---------- indicadores e insights ---------- */
@@ -976,21 +1033,140 @@ function renderInsights(o,k,kb){
   const L=[];
   const same=JSON.stringify(st)===JSON.stringify(DEFS);
   const pc=(a,b)=>(a>b?'+':'−')+(Math.abs(a-b)/Math.abs(b)*100).toFixed(1)+' %';
+  const ch=checks(o),chb=checks(base);
   if(same){
     L.push(['ok','Caso base del informe: se recuperan '+fmt(k.amKg,2)+' kg/h de AM con Y = '+fY(k.Y)+'; el reactor cede '+fmt(k.qR1,0)+' kW y la compresión consume '+fmt(k.wTot,0)+' kW.']);
-    L.push(['info','Cambia un parámetro o elige un escenario rápido y aquí aparecerá qué se mueve respecto de este punto de partida.']);
+    L.push(['info','Todos los cierres de materia y energía dan cero. Las '+ch.filter(c=>c.st==='warn').length+' premisas de diseño que el informe declara (LII, fase única en IC-2, retención total en S-1 y Cp del DBP) se detallan en la pestaña Verificación.']);
   }else{
-    const g=[['amKg','AM recuperado',v=>fmt(v,1)+' kg/h'],['qR1','Calor cedido por R-1',v=>fmt(v,0)+' kW'],['wTot','Potencia de compresión',v=>fmt(v,0)+' kW'],['rec','Calor recuperable',v=>fmt(v,0)+' kW'],['dem','Demanda térmica',v=>fmt(v,0)+' kW']];
+    const g=[['amKg','AM recuperado',v=>fmt(v,1)+' kg/h'],['qR1','Calor cedido por R-1',v=>fmt(v,0)+' kW'],['wTot','Potencia de compresión',v=>fmt(v,0)+' kW'],['rec','Calor recuperable a más de 150 °C',v=>fmt(v,0)+' kW'],['dem','Demanda térmica',v=>fmt(v,0)+' kW']];
     let any=false;
     g.forEach(([key,lab,f])=>{if(Math.abs(k[key]-kb[key])>5e-3*Math.abs(kb[key])){any=true;L.push(['info',lab+': '+f(kb[key])+' → '+f(k[key])+' ('+pc(k[key],kb[key])+').'])}});
     if(!any)L.push(['info','Los indicadores principales no cambian de forma apreciable con estos valores.']);
     L.push(['info','Balance neto de vapor: '+(k.net>=0?'+':'−')+fmt(Math.abs(k.net),0)+' kW (base '+(kb.net>=0?'+':'−')+fmt(Math.abs(kb.net),0)+' kW).']);
+    ch.forEach(c=>{
+      const b=chb.find(x=>x.t===c.t);
+      if(c.st==='warn'&&(!b||b.st==='ok'))L.push(['warn','Deja de cumplirse la premisa «'+c.t+'»: '+c.val+' ('+c.cond+').']);
+      if(c.st==='ok'&&b&&b.st==='warn')L.push(['ok','Ahora se cumple la premisa «'+c.t+'»: '+c.val+'.']);
+    });
   }
-  const ch=checks(o);
-  ch.filter(c=>c.st==='bad').forEach(c=>L.push(['bad',c.t+': '+c.val+'.']));
-  ch.filter(c=>c.st==='warn'&&!same).forEach(c=>L.push(['warn',c.t+': '+c.val+' (esperado '+c.exp+').']));
-  if(same)ch.filter(c=>c.st==='warn').forEach(c=>L.push(['warn',c.t+': '+c.val+'.']));
+  ch.filter(c=>c.st==='bad').forEach(c=>L.push(['bad','Falla el cierre «'+c.t+'»: '+c.val+' ('+c.cond+').']));
   $('#ins').innerHTML=L.map(a=>'<li class="'+(a[0]==='info'?'':a[0])+'"><i>'+({ok:'✓',warn:'!',bad:'×',info:'i'})[a[0]]+'</i><span>'+a[1]+'</span></li>').join('');
+}
+
+/* ---------- diagrama de flujo ---------- */
+const PN=[
+ ['B1','B-1',90,170,64,1,'Soplante','Comprime el aire de 1.013 a 1.8 bar (η = 0.75) para vencer la caída de presión del tren. El n-butano entra al MIXER desde un vaporizador, sin comprimir la mezcla inflamable.'],
+ ['MIX','MIXER',196,170,64,0,'Mezclador','Homogeneiza el aire (1A), el n-butano fresco (1B) y el reciclo (15). No hay reacción: el balance es aditivo por componente.'],
+ ['IC1','IC-1',292,170,64,0,'Precalentador','Eleva la mezcla hasta 160 °C, temperatura de entrada especificada al lecho.'],
+ ['R1','R-1',380,170,64,0,'Reactor catalítico','Reactor multitubular de lecho fijo con catalizador VPO. Un baño de sales fundidas fija la salida en 410 °C. Allí ocurren la reacción selectiva y la combustión total.'],
+ ['IC2','IC-2',468,170,64,0,'Enfriador','Enfría el efluente de 410 a 45 °C. Nótese que, a la presión de la Corriente 5, el AM supera su saturación a esa temperatura: la fase única es una premisa de la especificación.'],
+ ['C1','C-1',574,170,64,0,'Absorbedor','Absorbe el 98 % del AM en ftalato de dibutilo (DBP), con 3.5 kg de solvente por kg de gas.'],
+ ['S1','S-1',662,60,64,0,'Trampa de AM','Retiene el AM residual (Corriente 17). La retención total es una idealización de la especificación.'],
+ ['K1','K-1',758,60,64,1,'Compresor de gas de cola','Lleva la Corriente 12 de 1.2 a 5.0 bar (η = 0.75), la presión que exige C-3.'],
+ ['E3','E-3',856,60,64,1,'Postenfriador','Retira el calor de compresión con agua de enfriamiento hasta 40 °C y condensa agua.'],
+ ['C3','C-3',952,60,64,0,'Separador flash','Opera a 5.0 bar y 15 °C. El n-butano no condensa (p = 0.0150 bar frente a 1.7639 bar de saturación), de modo que R = 0.'],
+ ['OX','OX/HRSG',1066,60,92,1,'Oxidador con caldera','Oxida los 3 kmol/h de n-butano de la purga con el O₂ residual y recupera el calor como vapor. La purga queda bajo el LII: requiere oxidación catalítica o combustible de apoyo.'],
+ ['C4','C-4',952,170,64,0,'Decantador','Opera a 1.013 bar. Con R = 0 recibe sólo agua, que sale a efluentes (Corriente 16).'],
+ ['E5','E-5',574,280,64,1,'Intercambiador rico/pobre','El DBP caliente que sale de C-2 precalienta la corriente rica que entra a C-2.'],
+ ['C2','C-2',706,280,64,0,'Desorbedor a vacío','Trabaja a 0.1 bar: el AM refinado sale por el domo (7) y el DBP regenerado por el fondo (8), a 200 °C.'],
+ ['P1','P-1',640,370,64,1,'Bomba de solvente','Devuelve el DBP desde el vacío de C-2 hacia C-1 (ΔP = 2.0 bar, η = 0.70).'],
+ ['IC3','IC-3',512,370,64,1,'Enfriador de solvente','Enfría el DBP hasta 45 °C antes de volver a C-1.']
+];
+const PE=[
+ {id:'0',pts:[[8,170],[58,170]],chip:[33,153],txt:[33,196,'aire']},
+ {id:'1A',pts:[[122,170],[164,170]],chip:[143,153]},
+ {id:'1B',pts:[[196,100],[196,153]],chip:[218,125],txt:[196,92,'n-C₄H₁₀']},
+ {id:'2',pts:[[228,170],[260,170]],chip:[244,153]},
+ {id:'3',pts:[[324,170],[348,170]],chip:[336,153]},
+ {id:'4',pts:[[412,170],[436,170]],chip:[424,153]},
+ {id:'5',pts:[[500,170],[542,170]],chip:[521,153]},
+ {id:'11',pts:[[574,153],[574,60],[630,60]],chip:[598,106]},
+ {id:'12',pts:[[694,60],[726,60]],chip:[710,43],tail:1},
+ {id:'17',pts:[[662,43],[662,14]],chip:[684,29],txt:[662,6,'AM residual']},
+ {id:'12A',pts:[[790,60],[824,60]],chip:[807,43],tail:1},
+ {id:'12B',pts:[[888,60],[920,60]],chip:[904,43],tail:1},
+ {id:'14',pts:[[984,60],[1020,60]],chip:[1002,43],tail:1},
+ {id:'19',pts:[[1066,43],[1066,14]],chip:[1088,29],txt:[1066,6,'chimenea']},
+ {id:'13',pts:[[952,77],[952,153]],chip:[976,115],tail:1},
+ {id:'16',pts:[[984,170],[1100,170]],chip:[1012,153],txt:[1050,192,'agua a efluentes'],tail:1},
+ {id:'15',pts:[[952,187],[952,430],[196,430],[196,187]],chip:[574,430],dash:1,txt:[574,452,'reciclo de C₄H₁₀ (R = 0)'],tail:1},
+ {id:'6',pts:[[574,187],[574,263]],chip:[596,225]},
+ {id:'6A',pts:[[606,274],[674,274]],chip:[640,257]},
+ {id:'8',pts:[[674,286],[606,286]],chip:[640,303]},
+ {id:'7',pts:[[738,280],[820,280]],chip:[760,263],txt:[790,302,'AM refinado']},
+ {id:'8A',pts:[[574,297],[574,322],[640,322],[640,353]],chip:[607,322]},
+ {id:'8B',pts:[[608,370],[544,370]],chip:[576,353]},
+ {id:'10',pts:[[512,353],[512,181],[542,181]],chip:[512,262]},
+ {id:'12',key:'12b',bypass:1,pts:[[662,77],[662,112],[1066,112],[1066,77]],chip:[864,112]}
+];
+const OFF_TAIL=['K1','E3','C3','C4'];
+const NSV='http://www.w3.org/2000/svg';
+const mk=(n,a,p)=>{const e=document.createElementNS(NSV,n);for(const q in a)e.setAttribute(q,a[q]);if(p)p.appendChild(e);return e};
+const pfd=$('#pfd'),pfdInfo=$('#pfdInfo');
+const dfs=mk('defs',{},pfd);
+[['pa','#0d0d0d'],['pad','#999999']].forEach(([id,c])=>{const mm=mk('marker',{id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},dfs);mk('path',{d:'M0 0L10 5L0 10z',fill:c},mm)});
+const gE=mk('g',{},pfd),gN=mk('g',{},pfd),gC=mk('g',{},pfd);
+const edEl={},chEl={},noEl={};
+let pfdSel=null;
+PE.forEach(e=>{
+  const key=e.key||e.id;
+  edEl[key]=mk('polyline',{points:e.pts.map(q=>q.join(',')).join(' '),class:'pe'+(e.dash?' dash':''),'marker-end':'url(#'+(e.dash?'pad':'pa')+')'},gE);
+  if(e.txt){const tx=mk('text',{x:e.txt[0],y:e.txt[1],class:'pl','text-anchor':'middle'},gE);tx.textContent=e.txt[2]}
+  const w=12+7.2*e.id.length;
+  const g=mk('g',{class:'pc',tabindex:0,role:'button','aria-label':'Corriente '+e.id,'data-s':e.id},gC);
+  mk('rect',{x:e.chip[0]-w/2,y:e.chip[1]-9,width:w,height:18},g);
+  mk('text',{x:e.chip[0],y:e.chip[1]},g).textContent=e.id;
+  g.onclick=()=>showStream(e.id);
+  g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showStream(e.id)}};
+  chEl[key]=g;
+});
+PN.forEach(n=>{
+  const g=mk('g',{class:'pn'+(n[5]?' add':''),tabindex:0,role:'button','aria-label':n[6]+' '+n[1],'data-e':n[0]},gN);
+  mk('rect',{x:n[2]-n[4]/2,y:n[3]-17,width:n[4],height:34},g);
+  mk('text',{x:n[2],y:n[3]},g).textContent=n[1];
+  g.onclick=()=>showNode(n[0]);
+  g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();showNode(n[0])}};
+  noEl[n[0]]=g;
+});
+function dutyText(o,k){
+  const e=o.E[k];
+  if(!e)return 'Omitido en este escenario.';
+  if(k==='E5')return 'Calor transferido entre corrientes: '+fmt(kW(e.Q),0)+' kW. Aproximaciones de '+fmt(e.approachHot,1)+' K y '+fmt(e.approachCold,1)+' K.';
+  if(k==='C2')return 'Q neto = '+fmt(kW(e.Q),1)+' kW; rehervidor '+fmt(kW(e.Qreb),1)+' kW; condensador '+fmt(kW(e.Qcond),1)+' kW.';
+  if(k==='MIX'||k==='C1'||k==='C4')return 'Adiabático: Q = 0.';
+  const q=kW(e.Q||0),w=kW(e.W||0),a=[];
+  if(Math.abs(q)>1e-3)a.push('Q = '+fmt(q,1)+' kW ('+(q<0?'calor retirado':'calor aportado')+')');
+  if(Math.abs(w)>1e-3)a.push('W = '+fmt(w,1)+' kW de eje');
+  return a.join(' · ');
+}
+function showNode(k){
+  pfdSel={t:'n',k};
+  const n=PN.find(x=>x[0]===k);
+  $$('.pn',pfd).forEach(g=>g.classList.toggle('sel',g.dataset.e===k));
+  $$('.pc',pfd).forEach(g=>g.classList.remove('sel'));
+  pfdInfo.innerHTML='<h3>'+n[1]+' · '+n[6]+(n[5]?'<span class="add">añadido</span>':'')+'</h3><p>'+n[7]+'</p><p class="num">'+dutyText(cur,k)+'</p>';
+}
+function showStream(id){
+  pfdSel={t:'s',k:id};
+  const r=rows(cur).find(x=>x.k===id);
+  $$('.pc',pfd).forEach(g=>g.classList.toggle('sel',g.dataset.s===id));
+  $$('.pn',pfd).forEach(g=>g.classList.remove('sel'));
+  if(!r){pfdInfo.innerHTML='<h3>Corriente '+id+'</h3><p>No existe en este escenario.</p>';return}
+  let tb='';
+  COLS.forEach((q,i)=>{if(r.c[q]>1e-9)tb+='<tr><th>'+SPN[i]+'</th><td>'+fmt(r.c[q],3)+' kmol/h</td></tr>'});
+  pfdInfo.innerHTML='<h3>Corriente '+id+' · '+r.name+'</h3><p class="num">'+(r.T===undefined?'':'T = '+fmt(r.T,2)+' °C · ')+(r.P===undefined?'':'P = '+fmt(r.P,3)+' bar · ')+'F = '+fmt(r.F,3)+' kmol/h · W = '+fmt(r.W,3)+' kg/h'+(r.H===undefined?'':' · Ĥ = '+fmt(r.H,2)+' MJ/h')+'</p>'+(tb?'<table>'+tb+'</table>':'<p>Corriente nula con R = 0: no hay n-butano que reciclar.</p>');
+}
+function renderPfd(o){
+  const tailOff=!o.p.withTail,e5Off=!o.p.withE5;
+  PN.forEach(n=>noEl[n[0]].classList.toggle('off',(tailOff&&OFF_TAIL.includes(n[0]))||(e5Off&&n[0]==='E5')));
+  PE.forEach(e=>{
+    const key=e.key||e.id,off=e.bypass?!tailOff:(e.tail&&tailOff);
+    edEl[key].classList.toggle('off',!!off);chEl[key].classList.toggle('off',!!off);
+    if(e.bypass){const d=tailOff?'':'none';edEl[key].style.display=d;chEl[key].style.display=d}
+    const r=o.S[e.id],rect=$('rect',chEl[key]);
+    rect.setAttribute('fill',!r||(r.c&&r.c.B===0&&e.id==='15')?'#6b6b6b':(r.ph==='L'?'#c8102e':(r.ph==='S'?'#6b6b6b':'#0d0d0d')));
+  });
+  if(pfdSel)pfdSel.t==='n'?showNode(pfdSel.k):showStream(pfdSel.k);
 }
 
 /* ---------- ciclo de actualización ---------- */
@@ -1006,7 +1182,7 @@ function render(){
 function update(){
   cur=run(st);
   const k=kpis(cur),kb=kpis(base);
-  syncControls();renderKPIs(cur,k,kb);renderInsights(cur,k,kb);render();
+  syncControls();renderKPIs(cur,k,kb);renderInsights(cur,k,kb);renderPfd(cur);render();
 }
 update();
 
@@ -1017,7 +1193,7 @@ update();
   const items=[
     [fmt(k.amKmol,3)+' kmol/h','Producción de AM','1 225.22 kg/h con rendimiento global Y = 0.6248 mol por mol de n-butano.'],
     ['R = 0','Sin reciclo','El n-butano está al 0.85 % de su saturación en C-3; la raíz algebraica R = 758.9 exige O₂ negativo y se descarta.'],
-    [fmt(k.rec/1000,1)+' MW','Calor recuperable','Frente a '+fmt(k.dem/1000,1)+' MW de demanda: la planta es exportadora neta de vapor.'],
+    [fmt(k.rec/1000,1)+' MW','Calor recuperable','Por encima de 150 °C, frente a '+fmt(k.dem/1000,1)+' MW de demanda: la planta exporta vapor.'],
     ['−'+fmt((1-noT.wTot/k.wTot)*100,0)+' %','Compresión evitable','Suprimir el tren K-1/E-3/C-3 ahorra el 75 % del trabajo de compresión, porque sólo sirve para condensar agua.']
   ];
   $('#ideas').innerHTML=items.map(i=>'<article class="card reveal"><div class="big">'+i[0]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></article>').join('');
