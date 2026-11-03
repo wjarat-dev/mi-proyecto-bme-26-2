@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance de Materia y Energía de una Planta de Producción de Anhídrido Maleico</title>
+<meta name="description" content="Memoria de cálculo y tablero interactivo del balance de materia y energía de una planta de anhídrido maleico a partir de n-butano.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Crect x='6' y='6' width='20' height='6' fill='%23c8102e'/%3E%3Crect x='6' y='16' width='20' height='3' fill='%23fff'/%3E%3Crect x='6' y='22' width='12' height='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0d0d0d; --ink:#1a1a1a;
+  --red:#c8102e; --red-d:#9d0b22; --red-l:#f8e6e9;
+  --paper:#f4f1ec; --white:#fff;
+  --grey:#6b6b6b; --line:#d6d1c8;
+  --amber:#8a5a00; --amber-l:#f6edd9;
+  --green:#2f6b3a; --green-l:#e4efe5;
+  --muted:#5f5b55;
+  --sans:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --serif:'Source Serif 4',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  --head:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 10px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.6;overflow-x:hidden}
+img,svg,iframe,video{max-width:100%}
+a{color:var(--red-d)}
+button{font:inherit;color:inherit;cursor:pointer}
+sub,sup{line-height:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:.6rem 1rem;z-index:300}
+.skip:focus{left:8px;top:8px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- cabecera ---------- */
+.top{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:100;background:var(--black);color:#fff;display:flex;align-items:center;gap:1rem;padding:0 1rem;border-bottom:3px solid var(--red)}
+.brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--mono);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.brand i{flex:none;width:12px;height:12px;background:var(--red)}
+.links{display:none;margin-left:auto;gap:1.4rem}
+.links a{color:#d9d6d0;text-decoration:none;font-size:.9rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.cur{color:#fff;border-bottom-color:var(--red)}
+.burger{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;display:grid;place-items:center}
+.sheet{position:fixed;top:var(--head);left:0;right:0;background:var(--black);z-index:99;display:none;flex-direction:column;padding:.2rem 1rem 1rem;border-bottom:3px solid var(--red)}
+.sheet.on{display:flex}
+.sheet a{color:#fff;text-decoration:none;padding:.8rem .2rem;border-bottom:1px solid #333}
+@media(min-width:900px){.links{display:flex}.burger{display:none}.sheet{display:none!important}}
+
+/* ---------- portada ---------- */
+.hero{background:var(--black);color:#fff;padding:calc(var(--head) + 4rem) 1.25rem 3.6rem;border-bottom:8px solid var(--red)}
+.wrap{width:min(1120px,100%);margin:0 auto}
+.hero .bar{width:84px;height:8px;background:var(--red);margin-bottom:1.6rem}
+.hero h1{font-family:var(--sans);font-weight:800;font-size:clamp(1.8rem,4.4vw,3.1rem);line-height:1.1;margin:0 0 1.2rem;max-width:26ch;letter-spacing:-.01em;text-wrap:balance}
+.hero p.sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.05rem,2vw,1.3rem);color:#d9d6d0;max-width:44rem;margin:0 0 1.8rem}
+.authors{display:flex;flex-direction:column;gap:.15rem;margin:0 0 2rem;font-size:1.05rem}
+.authors span{display:block}
+.authors .num{color:#ff8b9a;margin-left:.6rem;font-size:.95rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;text-decoration:none;border:2px solid var(--red);background:var(--red);color:#fff;border-radius:0;padding:.55rem 1.2rem;font-weight:600;font-size:.95rem}
+.btn:hover{background:var(--black);border-color:var(--black)}
+.hero .btn:hover{background:#fff;color:var(--black);border-color:#fff}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.btn.ghost:hover{background:#fff;color:var(--black)}
+.btn.light{background:#fff;color:var(--black);border-color:var(--black)}
+.btn.light:hover{background:var(--black);color:#fff}
+.btn[aria-disabled="true"]{background:#e4e0d9;border-color:#e4e0d9;color:#8b867e;pointer-events:none}
+.btn.sm{padding:.3rem .8rem;font-size:.85rem}
+
+/* ---------- secciones ---------- */
+section.band{padding:clamp(2.4rem,5vw,4rem) 1.25rem}
+section.band.alt{background:var(--white)}
+.tag{display:flex;align-items:baseline;gap:.8rem;border-top:3px solid var(--black);padding-top:.5rem;margin:0 0 1.4rem;font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.tag b{font-family:var(--mono);font-weight:500;color:var(--red)}
+h2{font-family:var(--sans);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.2rem);line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em;text-wrap:balance;max-width:30ch}
+.lead{font-family:var(--serif);font-size:1.12rem;color:#3a3732;max-width:46rem;margin:.2rem 0 1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.card{background:var(--white);padding:1.2rem 1.2rem 1.1rem}
+.card .big{font-family:var(--mono);font-weight:500;font-size:1.65rem;color:var(--red);line-height:1.2}
+.card h3{font-family:var(--sans);font-weight:600;font-size:1rem;margin:.5rem 0 .2rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* ---------- tablero ---------- */
+.dash{display:grid;gap:1.4rem}
+@media(min-width:1000px){.dash{grid-template-columns:310px minmax(0,1fr);align-items:start}.ctl{position:sticky;top:calc(var(--head) + 14px);max-height:calc(100vh - var(--head) - 28px);overflow:auto}}
+.ctl{background:var(--paper);border:1px solid var(--ink);border-top:4px solid var(--black);padding:1rem 1.1rem}
+.ctl h3{font-weight:800;font-size:1.05rem;margin:0 0 .4rem}
+.ctl .grp{font-weight:600;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red-d);margin:1.2rem 0 .1rem;border-bottom:1px solid var(--line);padding-bottom:.2rem}
+.sl{margin:.55rem 0}
+.sl label{display:flex;justify-content:space-between;gap:.6rem;font-size:.9rem;font-weight:500}
+.sl output{font-family:var(--mono);color:var(--red-d);font-size:.86rem;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);height:26px;margin:.1rem 0 0}
+.sw{display:flex;gap:.6rem;align-items:center;margin:.55rem 0;font-size:.92rem}
+.sw input{width:1.1rem;height:1.1rem;accent-color:var(--red)}
+.presets{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .2rem}
+.chip{border:1px solid var(--black);background:#fff;border-radius:0;padding:.28rem .65rem;font-size:.82rem;font-weight:500}
+.chip:hover{background:var(--red-l)}
+.chip.on{background:var(--black);color:#fff}
+details.adv{margin-top:.8rem;border-top:1px solid var(--line);padding-top:.5rem}
+details.adv summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:.3rem 0}
+.res{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
+.kpi{background:var(--white);border:1px solid var(--ink);border-top:4px solid var(--black);padding:.7rem .9rem}
+.kpi small{display:block;color:var(--muted);font-size:.8rem;line-height:1.3}
+.kpi b{display:block;font-family:var(--mono);font-weight:500;font-size:1.45rem;color:var(--black);line-height:1.3;margin:.15rem 0}
+.kpi .u{font-size:.78rem;color:var(--muted)}
+.dl{display:inline-block;font-size:.76rem;font-weight:600;padding:.02rem .45rem;background:#ebe7e0;color:#555;margin-top:.2rem;font-family:var(--mono)}
+.dl.good{background:var(--green-l);color:var(--green)}
+.dl.bad{background:var(--red-l);color:var(--red-d)}
+.dl.neu{background:#e4e0d9;color:var(--ink)}
+.box{background:var(--white);border:1px solid var(--ink);padding:1rem 1.1rem;margin-top:1rem}
+.box h3{font-weight:800;font-size:1.02rem;margin:0 0 .5rem}
+.ins{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ins li{display:flex;gap:.7rem;align-items:flex-start;font-size:.95rem;padding:.45rem .7rem;background:#f5f2ec;border-left:4px solid var(--grey)}
+.ins li i{font-style:normal;flex:none;width:1.2rem;font-family:var(--mono);font-weight:500;text-align:center;color:var(--grey)}
+.ins li.warn{background:var(--amber-l);border-left-color:var(--amber)}.ins li.warn i{color:var(--amber)}
+.ins li.bad{background:var(--red-l);border-left-color:var(--red)}.ins li.bad i{color:var(--red)}
+.ins li.ok{background:var(--green-l);border-left-color:var(--green)}.ins li.ok i{color:var(--green)}
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:2px solid var(--black);margin-top:1.2rem;scrollbar-width:thin}
+.tab{border:0;background:transparent;padding:.6rem 1.1rem;font-weight:600;font-size:.92rem;color:var(--muted);border-bottom:4px solid transparent;white-space:nowrap;margin-bottom:-2px}
+.tab:hover{color:var(--black)}
+.tab[aria-selected="true"]{color:var(--black);border-bottom-color:var(--red)}
+.pane[hidden]{display:none}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ink);background:#fff;margin-top:1rem}
+table.t{border-collapse:collapse;width:100%;font-size:.86rem}
+table.t th,table.t td{padding:.4rem .65rem;border-bottom:1px solid #e6e2db;white-space:nowrap;text-align:right}
+table.t th:first-child,table.t td:first-child,table.t td.l,table.t th.l{text-align:left}
+table.t thead th{background:var(--black);color:#fff;font-weight:600;position:sticky;top:0;font-size:.78rem}
+table.t td{font-family:var(--mono);font-size:.82rem}
+table.t td.l{font-family:var(--sans)}
+table.t tbody tr:hover{background:var(--red-l)}
+table.t td.z{color:#b9b4ab}
+table.t tr.sel{background:var(--red-l)}
+table.t tr.off td{color:#aaa49a}
+.ph{display:inline-block;min-width:1.9rem;text-align:center;font-size:.72rem;font-weight:600;padding:0 .35rem;color:#fff;font-family:var(--sans)}
+.ph.G{background:var(--black)}.ph.L{background:var(--red)}.ph.S{background:var(--grey)}.ph.M{background:#555}
+.stack{display:flex;height:28px;background:#e6e2db;margin:.5rem 0 .4rem}
+.stack div{height:100%;transition:width .3s}
+.lg{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.82rem;color:var(--muted)}
+.lg i{display:inline-block;width:10px;height:10px;margin-right:.35rem}
+.erow{display:grid;grid-template-columns:5.2rem minmax(0,1fr) 5.8rem;gap:.6rem;align-items:center;margin:.25rem 0;font-size:.85rem}
+.erow .en{font-weight:600}
+.erow .ev{font-family:var(--mono);font-size:.8rem;text-align:right}
+.etrack{position:relative;height:18px;background:#efebe4}
+.etrack .zero{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--black)}
+.etrack b{position:absolute;top:3px;bottom:3px}
+.etrack u{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #000;opacity:.6}
+.b-rem{background:var(--black)}.b-add{background:var(--red)}.b-w{background:#8c8c8c}
+.hint{font-size:.82rem;color:var(--muted);margin:.6rem 0 0}
+.g2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.mini{background:#f5f2ec;border-left:4px solid var(--black);padding:.6rem .85rem}
+.mini small{display:block;color:var(--muted);font-size:.78rem}
+.mini b{font-family:var(--mono);font-weight:500;font-size:1.12rem;color:var(--black)}
+.verd{padding:.7rem .9rem;margin-top:.9rem;font-size:.93rem;border-left:5px solid var(--green);background:var(--green-l)}
+.verd.warn{border-color:var(--amber);background:var(--amber-l)}
+.verd.bad{border-color:var(--red);background:var(--red-l)}
+.chart svg{display:block;width:100%;height:auto}
+.chart text{font:11px var(--sans);fill:#4a4742}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.2rem .8rem;align-items:center;padding:.5rem 0;border-bottom:1px solid #e6e2db;font-size:.9rem}
+.chk .st{font-size:.7rem;font-weight:600;padding:.08rem .5rem;white-space:nowrap;font-family:var(--mono)}
+.st.ok{background:var(--green-l);color:var(--green)}.st.warn{background:var(--amber-l);color:var(--amber)}.st.bad{background:var(--red-l);color:var(--red-d)}
+.chk .v{font-family:var(--mono);font-size:.8rem;color:var(--muted);text-align:right}
+.chk .x{grid-column:2/4;color:var(--muted);font-size:.82rem}
+.chead{font-weight:600;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--red-d);margin:1.1rem 0 .1rem}
+.mini-bar{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--black);color:#fff;display:none;gap:.4rem;justify-content:space-around;padding:.5rem .8rem calc(.5rem + env(safe-area-inset-bottom));font-size:.78rem;border-top:3px solid var(--red)}
+.mini-bar.on{display:flex}
+.mini-bar b{display:block;font-family:var(--mono);font-weight:500;font-size:.98rem}
+@media(min-width:1000px){.mini-bar{display:none!important}}
+
+/* ---------- enlaces ---------- */
+.link-card{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--white);border:1px solid var(--ink);border-left:6px solid var(--red);padding:1.2rem 1.4rem}
+.link-card h3{font-weight:800;font-size:1.15rem;margin:0}
+.video{position:relative;aspect-ratio:16/9;background:var(--black);border:1px solid var(--ink)}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#a9a59d;padding:1rem}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.file{display:flex;gap:.9rem;align-items:center;text-decoration:none;color:var(--ink);background:var(--white);padding:1rem 1.1rem}
+.file:hover{background:var(--red-l)}
+.file .ic{flex:none;width:46px;height:52px;background:var(--black);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;border-bottom:4px solid var(--red)}
+.file b{display:block;font-weight:600}
+.file small{color:var(--muted);font-family:var(--mono);font-size:.74rem;word-break:break-all}
+footer{background:var(--black);color:#d9d6d0;border-top:8px solid var(--red);padding:2.2rem 1.25rem 1.8rem}
+footer .row{display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:flex-start}
+footer .who{display:flex;flex-direction:column;gap:.1rem}
+footer b{color:#fff;font-weight:600;font-size:1.05rem}
+footer .num{color:#ff8b9a;font-size:.9rem}
+footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mono);font-size:.78rem}
+@media(max-width:560px){.erow{grid-template-columns:3.8rem minmax(0,1fr) 4.6rem;gap:.4rem}.kpi b{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#resumen">Saltar al contenido</a>
+
+<header class="top">
+  <a class="brand" href="#inicio">
+    <i></i>balance_materia_energia_AM
+  </a>
+  <nav class="links" id="links" aria-label="Secciones">
+    <a href="#resumen">Resumen</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación</a><a href="#archivos">Archivos</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
+</header>
+<nav class="sheet" id="sheet" aria-label="Menú">
+  <a href="#resumen">Resumen</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación final</a><a href="#archivos">Archivos</a>
+</nav>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="bar"></div>
+    <h1>Balance de Materia y Energía de una Planta de Producción de Anhídrido Maleico a partir de n-Butano: Memoria de Cálculo</h1>
+    <p class="sub">Planta continua que oxida n-butano sobre pirofosfato de vanadilo, absorbe el producto en ftalato de dibutilo y recupera el calor. Más abajo puedes cambiar los parámetros del cálculo y ver qué ocurre.</p>
+    <p class="authors"><span>Wilfredo Stefano Jara Ticona<b class="num">20244794K</b></span><span>Moreno Cisneros Emerson Renildo</span></p>
+    <div class="cta">
+      <a class="btn" href="#dashboard">Ir al tablero de cálculo</a>
+      <a class="btn ghost" href="#sustentacion">Ver sustentación final</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="resumen">
+  <div class="wrap">
+    <p class="tag"><b>01</b>Resumen</p>
+    <h2>Qué se calculó y qué se encontró</h2>
+    <p class="lead">Base de cálculo: 1 000 kmol/h de alimentación fresca con 2.0 % mol de n-butano, conversión por paso 0.85 y selectividad 0.75.</p>
+    <div class="cards" id="ideas"></div>
+  </div>
+</section>
+
+<!-- ================= DASHBOARD ================= -->
+<section class="band alt" id="dashboard">
+  <div class="wrap">
+    <p class="tag"><b>02</b>Tablero de cálculo</p>
+    <h2>¿Qué pasa si cambia un parámetro?</h2>
+    <p class="lead">Es el mismo modelo del informe y del Excel, programado en esta página. Al mover un control se recalcula todo y cada indicador se compara con el caso base.</p>
+
+    <div class="dash">
+      <aside class="ctl" aria-label="Parámetros">
+        <h3>Parámetros</h3>
+        <div class="presets" id="presets" aria-label="Escenarios rápidos"></div>
+        <div class="grp">Alimentación y reacción</div>
+        <div id="s-main"></div>
+        <div class="grp">Separación en C-3</div>
+        <div id="s-c3"></div>
+        <div class="grp">Equipos opcionales</div>
+        <label class="sw"><input type="checkbox" id="swE5" checked> Intercambiador rico/pobre E-5</label>
+        <label class="sw"><input type="checkbox" id="swTail" checked> Tren de cola K-1 / E-3 / C-3</label>
+        <details class="adv"><summary>Parámetros avanzados</summary><div id="s-adv"></div></details>
+        <p style="margin:.9rem 0 0"><button class="btn light sm" id="reset">Restablecer caso base</button></p>
+      </aside>
+
+      <div class="res">
+        <div class="kpis" id="kpis"></div>
+        <div class="box"><h3>Qué cambia respecto del informe</h3><ul class="ins" id="ins"></ul></div>
+
+        <div class="tabs" role="tablist" aria-label="Resultados" id="tabs">
+          <button class="tab" role="tab" aria-selected="true" data-p="pMat">Materia</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="pEn">Energía</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="pC3">C-3 y reciclo</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="pEsc">Escenarios</button>
+          <button class="tab" role="tab" aria-selected="false" data-p="pVer">Verificación</button>
+        </div>
+
+        <div class="pane" id="pMat" role="tabpanel">
+          <div class="box"><h3>Destino del carbono alimentado</h3><div class="stack" id="cstack" role="img" aria-label="Destino del carbono"></div><div class="lg" id="clg"></div></div>
+          <div class="tw"><table class="t" id="tMat"></table></div>
+          <p class="hint">Tabla maestra de corrientes (R = 0). Ĥ referida a los elementos a 25 °C (DBP: líquido a 25 °C). <button class="btn light sm" id="csv">Descargar CSV</button></p>
+        </div>
+
+        <div class="pane" id="pEn" role="tabpanel" hidden>
+          <div class="box"><h3>Calor y trabajo por equipo (kW)</h3><div id="ebars"></div>
+            <div class="lg" style="margin-top:.6rem"><span><i class="b-rem"></i>Calor retirado</span><span><i class="b-add"></i>Calor aportado</span><span><i class="b-w"></i>Trabajo de eje</span><span><i style="background:none;border-left:2px dashed #000;width:0;height:11px"></i>Caso base</span></div>
+          </div>
+          <div class="g2" id="egrid" style="margin-top:.9rem"></div>
+          <div class="tw"><table class="t" id="tEn"></table></div>
+          <p class="hint"><b>Q</b> &gt; 0: calor aportado; <b>Q</b> &lt; 0: calor retirado. Equipos añadidos al diagrama de la especificación marcados con *.</p>
+        </div>
+
+        <div class="pane" id="pC3" role="tabpanel" hidden>
+          <div class="box"><h3>¿Condensa el n-butano en C-3?</h3>
+            <div class="g2" id="c3k"></div>
+            <div class="chart" id="ruler"></div>
+            <div class="verd" id="c3v"></div>
+          </div>
+          <div class="box"><h3>Cierre del lazo de reciclo</h3>
+            <p style="margin:.1rem 0 .4rem;color:var(--muted);font-size:.92rem">Si el n-butano condensara, el cierre sería <i>R</i> = <i>L</i>(<i>R</i>). La raíz algebraica debe caer dentro del dominio donde el oxígeno no se agota.</p>
+            <div class="chart" id="rplot"></div>
+            <div class="g2" id="rk" style="margin-top:.5rem"></div>
+          </div>
+        </div>
+
+        <div class="pane" id="pEsc" role="tabpanel" hidden>
+          <p class="hint" style="margin-top:.9rem">Cada fila es un escenario completo calculado con el modelo. Pulsa una para cargarlo en los controles.</p>
+          <div class="tw"><table class="t" id="tEsc"></table></div>
+        </div>
+
+        <div class="pane" id="pVer" role="tabpanel" hidden>
+          <div class="box" id="vbox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="avances">
+  <div class="wrap">
+    <p class="tag"><b>03</b>Avances</p>
+    <h2>Avances del proyecto</h2>
+    <div class="link-card reveal" style="margin-top:1.2rem">
+      <div><h3>Carpeta con los avances</h3></div>
+      <a class="btn" id="lnkAvances" target="_blank" rel="noopener">Abrir carpeta</a>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sustentacion">
+  <div class="wrap">
+    <p class="tag"><b>04</b>Sustentación final</p>
+    <h2>Sustentación en video</h2>
+    <div class="video reveal" id="video" style="margin-top:1.2rem"></div>
+  </div>
+</section>
+
+<section class="band" id="archivos">
+  <div class="wrap">
+    <p class="tag"><b>05</b>Archivos</p>
+    <h2>Memoria de cálculo y hoja de Excel</h2>
+    <div class="files" style="margin-top:1.2rem">
+      <a class="file reveal" href="balance_materia_energia_AM.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Memoria de cálculo</b><small>balance_materia_energia_AM.pdf</small></span></a>
+      <a class="file reveal" href="balance_materia_energia_AM.xlsx" download><span class="ic">XLSX</span><span><b>Hoja de cálculo</b><small>balance_materia_energia_AM.xlsx</small></span></a>
+      <a class="file reveal" href="balance_materia_energia_AM.tex" target="_blank" rel="noopener"><span class="ic">TEX</span><span><b>Código LaTeX</b><small>balance_materia_energia_AM.tex</small></span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="who"><b>Wilfredo Stefano Jara Ticona</b><span class="num">20244794K</span></div>
+      <div class="who"><b>Moreno Cisneros Emerson Renildo</b></div>
+    </div>
+    <small>balance_materia_energia_AM</small>
+  </div>
+</footer>
+
+<div class="mini-bar" id="miniBar" aria-hidden="true"></div>
+
+<script>
+/* ===================================================================
+   ENLACES QUE TÚ COMPLETAS (pega la URL entre las comillas)
+   LINK_AVANCES : carpeta de Google Drive o repositorio con tus avances
+   LINK_YOUTUBE : enlace del video de la sustentación en YouTube
+   =================================================================== */
+const LINK_AVANCES = '';
+const LINK_YOUTUBE = '';
+/* =================================================================== */
+
+/* ===== Modelo de balance de materia y energía (memoria de cálculo) =====
+   Unidades: flujos en kmol/h, T en °C, P en bar, energía en MJ/h
+   (kmol/h × kJ/mol = MJ/h). Referencia de entalpía: elementos a 25 °C. */
+const AM = (function(){
+'use strict';
+const Rg = 0.008314;                        // kJ/mol·K
+const SP = {
+  B :{a:0.0923 ,b:2.788e-4 ,c:-1.547e-7 ,d:3.494e-11,hf:-124.7 ,M:58.12 },
+  O :{a:0.0291 ,b:1.158e-5 ,c:-6.076e-9 ,d:1.311e-12,hf:0     ,M:32    },
+  N :{a:0.029  ,b:2.199e-6 ,c:5.723e-9  ,d:-2.871e-12,hf:0    ,M:28.013},
+  MA:{a:0.08394,b:0.000250530605675912,c:-2.64136344831339e-7,d:1.16484711794867e-10,hf:-398.91,M:98.057},
+  W :{a:0.03346,b:6.88e-6  ,c:7.604e-9  ,d:-3.593e-12,hf:-241.83,M:18.015},
+  C :{a:0.03611,b:4.233e-5 ,c:-2.887e-8 ,d:7.464e-12,hf:-393.5 ,M:44.01 }
+};
+const KEYS = ['B','O','N','MA','W','C'];
+const K = {
+  hfWl:-285.84, cpWl:0.0754, dHsub:71.5, cpDBP:0.476, MDBP:278.344,
+  ant:{MA:[3.79916,1431.009,-101.093], DBP:[4.30568,2083.175,-131.7], B:[4.35576,1175.581,-2.071],
+       Wa:[5.40221,1838.675,-31.737], Wb:[5.20389,1733.926,-39.485]},
+  felderW:[[15,12.788],[40,55.324],[45,71.88]]       // Tabla B.3, mmHg
+};
+
+/* ---------- propiedades ---------- */
+const cpf = (s,T)=>s.a+s.b*T+s.c*T*T+s.d*T*T*T;
+const cpInt = (s,T)=>s.a*(T-25)+s.b/2*(T*T-625)+s.c/3*(T*T*T-15625)+s.d/4*(T**4-390625);
+const hg = (k,T)=>SP[k].hf+cpInt(SP[k],T);
+function Hgas(c,T){let h=0;for(const k of KEYS){const n=c[k]||0;if(n)h+=n*hg(k,T)}return h}
+const nTot = c=>KEYS.reduce((a,k)=>a+(c[k]||0),0);
+const massOf = c=>KEYS.reduce((a,k)=>a+(c[k]||0)*SP[k].M,0);
+const hWl = T=>K.hfWl+K.cpWl*(T-25);
+const hDBP = T=>K.cpDBP*(T-25);
+const dHvAM = Tk=>Math.LN10*Rg*K.ant.MA[1]*Tk*Tk/((Tk+K.ant.MA[2])**2);
+const hAMl = T=>hg('MA',T)-dHvAM(T+273.15);
+const hAMs = T=>hg('MA',T)-K.dHsub;
+const antP = (a,Tk)=>Math.pow(10,a[0]-a[1]/(Tk+a[2]));
+const antT = (a,P)=>a[1]/(a[0]-Math.log10(P))-a[2];
+const psatB = Tk=>antP(K.ant.B,Tk);
+const mmHg2bar = x=>x*1.01325/760;
+
+// presión de vapor del agua: Antoine NIST, anclada a Felder B.3 en 15, 40 y 45 °C
+function psatW0(Tc){const Tk=Tc+273.15;return Tk<303.5?antP(K.ant.Wa,Tk):antP(K.ant.Wb,Tk)}
+const wAnch = K.felderW.map(([t,mm])=>[t,Math.log(mmHg2bar(mm)/psatW0(t))]);
+function psatW(Tc){
+  let r;
+  if(Tc<=wAnch[0][0])r=wAnch[0][1];
+  else if(Tc>=wAnch[2][0])r=wAnch[2][1];
+  else{const i=Tc<wAnch[1][0]?0:1,a=wAnch[i],b=wAnch[i+1];r=a[1]+(b[1]-a[1])*(Tc-a[0])/(b[0]-a[0])}
+  return psatW0(Tc)*Math.exp(r);
+}
+
+/* ---------- numérica ---------- */
+function bisect(f,lo,hi){
+  let flo=f(lo);
+  for(let i=0;i<200;i++){
+    const m=(lo+hi)/2,fm=f(m);
+    if((fm<0)===(flo<0)){lo=m;flo=fm}else hi=m;
+    if(hi-lo<1e-10)break;
+  }
+  return (lo+hi)/2;
+}
+const solveT = (H,c)=>bisect(T=>Hgas(c,T)-H,-100,2500);
+function entInt(c,T1,T2,N=400){        // Σ n ∫ Cp/T dT  (T en K), Simpson
+  const h=(T2-T1)/N;let s=0;
+  const f=T=>{let v=0;for(const k of KEYS){const n=c[k]||0;if(n)v+=n*cpf(SP[k],T)}return v/(T+273.15)};
+  for(let i=0;i<=N;i++){const w=(i===0||i===N)?1:(i%2?4:2);s+=w*f(T1+i*h)}
+  return s*h/3;
+}
+function compress(c,T1,P1,P2,eta){
+  const n=nTot(c),target=n*Rg*Math.log(P2/P1);
+  const T2s=bisect(T=>entInt(c,T1,T)-target,T1,T1+900);
+  const H1=Hgas(c,T1),dHs=Hgas(c,T2s)-H1,W=dHs/eta;
+  const T2=solveT(H1+W,c);
+  return {T2s,dHs,W,T2,H1,H2:H1+W,entResid:entInt(c,T1,T2s)-target,target};
+}
+
+/* ---------- parámetros ---------- */
+const DEF = {
+  F:1000, yB:0.02, X:0.85, S:0.75, eta:0.98, solv:3.5,
+  T3:160, T4:410, T5:45, T10:45,
+  Pair:1.8, P12:1.2, Pc3:5.0, Tc3:15, Te3:40,
+  etaK:0.75, etaP:0.70, dP:2.0, rho:1040,
+  PC2:0.1, Tbot:200, T6A:180, RR:1.0, ToxOut:150,
+  withE5:true, withTail:true
+};
+
+/* ---------- modelo ---------- */
+function run(pp){
+  const p=Object.assign({},DEF,pp||{});
+  const o={p};
+  p.Te3=Math.max(p.Te3,p.Tc3);p.Pc3=Math.max(p.Pc3,p.P12+0.2);
+  const B=p.F*p.yB, air=p.F*(1-p.yB), O2f=0.21*air, N2f=0.79*air;
+  const xi1=p.S*p.X*B, xi2=(1-p.S)*p.X*B;
+  o.xi1=xi1;o.xi2=xi2;
+
+  /* ----- cierre del lazo (Paso 5) ----- */
+  const PsB=psatB(p.Tc3+273.15), PsW=psatW(p.Tc3);
+  const ystar=PsB/p.Pc3, ywstar=PsW/p.Pc3, kappa=ystar/(1-ystar-ywstar);
+  const g=p.X*(3.5*p.S+2.5*(1-p.S));
+  const c0=(1-p.X)*B-kappa*(O2f+N2f-B*g), c1=(1-p.X)+kappa*g;
+  const O2use=p.X*(3.5*p.S+6.5*(1-p.S));
+  o.loop={PsB,PsW,ystar,ywstar,kappa,c0,c1,Rroot:c0/(1-c1),Rmax:O2f/O2use-B,O2use,g};
+  o.loop.O2atRoot=O2f-O2use*(B+o.loop.Rroot);
+
+  /* ----- corrientes (R = 0) ----- */
+  const S={};
+  S['0']={ph:'G',T:25,P:1.013,c:{O:O2f,N:N2f}};
+  S['1A']={ph:'G',P:p.Pair,c:{O:O2f,N:N2f}};
+  S['1B']={ph:'G',T:25,P:p.Pair,c:{B:B}};
+  S['2']={ph:'G',P:p.Pair,c:{B:B,O:O2f,N:N2f}};
+  S['3']={ph:'G',T:p.T3,P:p.Pair-0.05,c:{B:B,O:O2f,N:N2f}};
+  const c4={B:B-p.X*B,O:O2f-3.5*xi1-6.5*xi2,N:N2f,MA:xi1,W:4*xi1+5*xi2,C:4*xi2};
+  S['4']={ph:'G',T:p.T4,P:1.6,c:c4};
+  S['5']={ph:'G',T:p.T5,P:1.5,c:Object.assign({},c4)};
+  const W5=massOf(c4), W10=p.solv*W5, F10=W10/K.MDBP, MAc=p.eta*xi1;
+  S['6']={ph:'L',P:1.5,MAl:MAc,DBP:F10};
+  S['10']={ph:'L',T:p.T10,P:2.0,DBP:F10};
+  const c11=Object.assign({},c4,{MA:xi1-MAc});
+  S['11']={ph:'G',T:p.T5,P:1.3,c:c11};
+  const c12=Object.assign({},c11,{MA:0});
+  S['12']={ph:'G',T:p.T5,P:p.P12,c:c12};
+  S['17']={ph:'S',T:p.T5,P:p.P12,MAs:xi1-MAc};
+  S['7']={ph:'L',P:p.PC2,MAl:MAc};
+  S['8']={ph:'L',T:p.Tbot,P:p.PC2,DBP:F10};
+
+  /* ----- enriquecimiento ----- */
+  const E={};      // equipos
+  // B-1
+  const airC={O:O2f,N:N2f};
+  const cB1=compress(airC,25,1.013,p.Pair,p.etaK);
+  o.B1=cB1;
+  S['0'].H=0;
+  S['1A'].T=cB1.T2;S['1A'].H=cB1.H2;
+  S['1B'].H=B*hg('B',25);
+  S['2'].H=S['1A'].H+S['1B'].H;S['2'].T=solveT(S['2'].H,S['2'].c);
+  S['3'].H=Hgas(S['3'].c,p.T3);
+  S['4'].H=Hgas(c4,p.T4);
+  S['5'].H=Hgas(c4,p.T5);
+  S['11'].H=Hgas(c11,p.T5);
+  S['12'].H=Hgas(c12,p.T5);
+  S['10'].H=F10*hDBP(p.T10);
+  S['17'].H=S['17'].MAs*hAMs(p.T5);
+  // C-1: T de fondo
+  const H6=S['5'].H+S['10'].H-S['11'].H;
+  S['6'].H=H6;
+  S['6'].T=bisect(T=>MAc*hAMl(T)+F10*hDBP(T)-H6,0,300);
+  // C-2
+  const Tb=antT(K.ant.MA,p.PC2);
+  S['7'].T=Tb-273.15;S['7'].H=MAc*hAMl(S['7'].T);
+  S['8'].H=F10*hDBP(p.Tbot);
+  let T6A=p.withE5?Math.min(p.T6A,p.Tbot-1):S['6'].T;
+  S['6A']={ph:'L',T:T6A,P:1.5,MAl:MAc,DBP:F10,H:MAc*hAMl(T6A)+F10*hDBP(T6A)};
+  const QC2=S['7'].H+S['8'].H-S['6A'].H;
+  const dHvTb=dHvAM(Tb);
+  const Qcond=-(1+p.RR)*MAc*dHvTb;
+  E.C2={Q:QC2,Qreb:QC2-Qcond,Qcond:Qcond,Tb:Tb-273.15,dHvTb:dHvTb,pDBP:antP(K.ant.DBP,p.Tbot+273.15),pAM:antP(K.ant.MA,p.Tbot+273.15)};
+  let QE5=0;
+  if(p.withE5){QE5=S['6A'].H-S['6'].H;}
+  const H8A=S['8'].H-QE5;
+  const T8A=p.Tbot+(H8A-S['8'].H)/(F10*K.cpDBP);
+  S['8A']={ph:'L',T:T8A,P:p.PC2,DBP:F10,H:H8A};
+  S['8B']={ph:'L',T:T8A,P:p.PC2+p.dP,DBP:F10,H:H8A};
+  E.E5={Q:QE5,approachHot:p.Tbot-T6A,approachCold:T8A-S['6'].T};
+  E.IC3={Q:S['10'].H-S['8B'].H};
+  const Wp=(W10/p.rho)*(p.dP*1e5/p.etaP)*1e-6;
+  E.P1={W:Wp};
+
+  /* ----- tren de alimentación ----- */
+  E.B1={Q:S['1A'].H-S['0'].H-cB1.W,W:cB1.W};
+  E.MIX={Q:S['2'].H-S['1A'].H-S['1B'].H};
+  E.IC1={Q:S['3'].H-S['2'].H};
+  E.R1={Q:S['4'].H-S['3'].H};
+  E.IC2={Q:S['5'].H-S['4'].H};
+  E.C1={Q:S['6'].H+S['11'].H-S['5'].H-S['10'].H};
+  E.S1={Q:S['12'].H+S['17'].H-S['11'].H};
+
+  /* ----- tren de gas de cola ----- */
+  const dry={B:c12.B,O:c12.O,N:c12.N,C:c12.C}, nDry=nTot(dry), nW12=c12.W;
+  let outFlow;     // corriente que entra al oxidador
+  if(p.withTail){
+    const cK={};for(const k of KEYS)cK[k]=c12[k];
+    const K1=compress(cK,p.T5,p.P12,p.Pc3,p.etaK);
+    o.K1=K1;
+    S['12A']={ph:'G',T:K1.T2,P:p.Pc3,c:c12,H:K1.H2};
+    E.K1={Q:S['12A'].H-S['12'].H-K1.W,W:K1.W};
+    // E-3 a Te3
+    const pw3=psatW(p.Te3), yv3=pw3/p.Pc3;
+    const wv3=Math.min(nW12,nDry*yv3/(1-yv3));
+    const c12B=Object.assign({},c12,{W:wv3});
+    const wl3=nW12-wv3;
+    S['12B']={ph:wl3>1e-9?'G+L':'G',T:p.Te3,P:p.Pc3,c:c12,wv:wv3,wl:wl3,H:Hgas(c12B,p.Te3)+wl3*hWl(p.Te3)};
+    E.E3={Q:S['12B'].H-S['12A'].H};
+    // C-3 a Tc3
+    const yv=PsW/p.Pc3;
+    const wv=Math.min(wv3,nDry*yv/(1-yv));
+    const c14=Object.assign({},c12,{W:wv});
+    const wl=nW12-wv;
+    S['14']={ph:'G',T:p.Tc3,P:p.Pc3,c:c14,H:Hgas(c14,p.Tc3)};
+    S['13']={ph:'L',T:p.Tc3,P:p.Pc3,Wl:wl,H:wl*hWl(p.Tc3)};
+    S['16']={ph:'L',T:p.Tc3,P:1.013,Wl:wl,H:wl*hWl(p.Tc3)};
+    S['15']={ph:'-',c:{B:0}};
+    E.C3={Q:S['13'].H+S['14'].H-S['12B'].H,wv3,wl3,wl:wl-wl3,yw:yv};
+    E.C4={Q:S['16'].H-S['13'].H};
+    outFlow=S['14'];
+  }else{
+    S['14']={ph:'G',T:p.T5,P:p.P12,c:c12,H:S['12'].H};
+    outFlow=S['14'];
+  }
+  // OX/HRSG
+  const nB14=outFlow.c.B;
+  const c19=Object.assign({},outFlow.c,{B:0,O:outFlow.c.O-6.5*nB14,C:outFlow.c.C+4*nB14,W:outFlow.c.W+5*nB14});
+  // la reacción de oxidación ya está incluida en la referencia de elementos
+  const Tad=solveT(outFlow.H,c19);
+  S['19']={ph:'G',T:p.ToxOut,P:1.013,c:c19,H:Hgas(c19,p.ToxOut)};
+  E.OX={Q:S['19'].H-outFlow.H,Tad};
+
+  /* ----- globales ----- */
+  const gas=['0','1A','1B','2','3','4','5','11','12','12A','12B','14','19','15'];
+  o.S=S;o.E=E;
+  o.W={W5,W10,F10};
+  const outs=['7','17','19'].concat(p.withTail?['16']:[]);
+  const dHglob=outs.reduce((a,k)=>a+S[k].H,0)-(S['0'].H+S['1B'].H);
+  const QL=['B1','MIX','IC1','R1','IC2','C1','S1','K1','E3','C3','C4','OX','E5','C2','IC3'].filter(k=>E[k]);
+  let sQ=0,sW=0;
+  for(const k of QL){
+    if(k==='E5')continue;                // intercambio interno
+    sQ+=(k==='C2'?E.C2.Q:E[k].Q||0);
+    sW+=E[k].W||0;
+  }
+  o.glob={dH:dHglob,sumQ:sQ,sumW:sW,resid:dHglob-(sQ+sW)};
+  // masas
+  const Wmass=k=>{const s=S[k];let m=0;if(s.c)m+=massOf(s.c);if(s.MAl)m+=s.MAl*SP.MA.M;if(s.MAs)m+=s.MAs*SP.MA.M;if(s.DBP)m+=s.DBP*K.MDBP;if(s.Wl)m+=s.Wl*SP.W.M;return m};
+  o.mass=Wmass;
+  return o;
+}
+
+return {run,DEF,SP,K,psatB,psatW,antP,antT,dHvAM,Hgas,hg,KEYS,massOf,nTot,bisect,Rg};
+})();
+if(typeof module!=='undefined')module.exports=AM;
+
+
+document.documentElement.classList.add('js');
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NB=' ';
+function fmt(x,d){
+  if(x===null||x===undefined||!isFinite(x))return '–';
+  let s=(Math.abs(x)<0.5*Math.pow(10,-d)?0:x).toFixed(d);
+  let [i,f]=s.split('.');const neg=i[0]==='-';if(neg)i=i.slice(1);
+  i=i.replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+  return (neg?'−':'')+i+(f?'.'+f:'');
+}
+const kW=x=>x/3.6;
+const fY=v=>(v+1e-9).toFixed(4);
+
+/* ---------- menú y navegación ---------- */
+const sheet=$('#sheet'),burger=$('#burger');
+burger.onclick=()=>{const on=!sheet.classList.contains('on');sheet.classList.toggle('on',on);burger.setAttribute('aria-expanded',on)};
+sheet.addEventListener('click',e=>{if(e.target.closest('a')){sheet.classList.remove('on');burger.setAttribute('aria-expanded',false)}});
+const secs=$$('main section[id]'),lk=$$('#links a');
+addEventListener('scroll',()=>{
+  let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*0.4)cur=s.id});
+  lk.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur));
+},{passive:true});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+$$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* ---------- enlaces: avances y YouTube ---------- */
+const la=$('#lnkAvances');
+if(LINK_AVANCES){la.href=LINK_AVANCES}else{la.setAttribute('aria-disabled','true');la.textContent='Enlace pendiente'}
+(function(){
+  const v=$('#video');let m,src=null;
+  if(LINK_YOUTUBE){
+    if((m=LINK_YOUTUBE.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([\w-]{11})/)))src='https://www.youtube-nocookie.com/embed/'+m[1];
+  }
+  v.innerHTML=src?'<iframe src="'+esc(src)+'" title="Sustentación final" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
+    :'<div class="empty"><div><svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><div>Video de YouTube pendiente</div></div></div>';
+})();
+
+/* =====================================================================
+   DASHBOARD
+   ===================================================================== */
+const DEFS={yB:2.0,X:0.85,S:0.75,eta:0.98,T4:410,Pc3:5,Tc3:15,solv:3.5,T3:160,T5:45,Te3:40,Tbot:200,T6A:180,PC2:0.1,RR:1,etaK:0.75,withE5:true,withTail:true};
+const SL={
+  main:[
+    ['yB','n-butano en la alimentación',1,2.5,0.05,v=>v.toFixed(2)+' %'],
+    ['X','Conversión por paso, X',0.5,0.99,0.01,v=>v.toFixed(2)],
+    ['S','Selectividad, S',0.5,1,0.01,v=>v.toFixed(2)],
+    ['eta','Captura de AM en C-1',0.8,1,0.005,v=>(v*100).toFixed(1)+' %'],
+    ['T4','Salida del reactor R-1',380,460,5,v=>v+' °C']
+  ],
+  c3:[
+    ['Pc3','Presión de C-3',2,10,0.1,v=>v.toFixed(1)+' bar'],
+    ['Tc3','Temperatura de C-3',5,30,0.5,v=>v.toFixed(1)+' °C']
+  ],
+  adv:[
+    ['solv','Relación solvente (kg DBP/kg gas)',2,5,0.1,v=>v.toFixed(1)],
+    ['T3','Entrada a R-1 (IC-1)',120,200,5,v=>v+' °C'],
+    ['T5','Salida de IC-2 / tope de C-1',35,60,1,v=>v+' °C'],
+    ['Te3','Salida del postenfriador E-3',25,50,1,v=>v+' °C'],
+    ['Tbot','Fondo de C-2 (DBP)',180,230,5,v=>v+' °C'],
+    ['T6A','Alimentación caliente a C-2',140,195,5,v=>v+' °C'],
+    ['PC2','Presión de C-2',0.05,0.3,0.01,v=>v.toFixed(2)+' bar'],
+    ['RR','Relación de reflujo de C-2',0.5,3,0.1,v=>v.toFixed(1)],
+    ['etaK','Eficiencia isentrópica de compresores',0.6,0.85,0.01,v=>v.toFixed(2)]
+  ]
+};
+const PRESETS=[
+  {id:'base',n:'Caso base',d:'Valores del informe',o:{}},
+  {id:'s70',n:'S = 0.70',d:'Cae la selectividad',o:{S:0.70}},
+  {id:'x95',n:'X = 0.95',d:'Mayor conversión por paso',o:{X:0.95}},
+  {id:'lii',n:'Alimentación 1.8 %',d:'En el LII del n-butano',o:{yB:1.8}},
+  {id:'t380',n:'Reactor a 380 °C',d:'Salida del reactor más fría',o:{T4:380}},
+  {id:'noe5',n:'Sin E-5',d:'Sin integración rico/pobre',o:{withE5:false}},
+  {id:'notail',n:'Sin tren K-1/E-3/C-3',d:'Gas de cola directo al oxidador',o:{withTail:false}},
+  {id:'none',n:'Sin tren y sin E-5',d:'Sin ninguna integración',o:{withTail:false,withE5:false}},
+  {id:'c3',n:'C-3 a 10 bar y 5 °C',d:'Separación más severa',o:{Pc3:10,Tc3:5}}
+];
+let st=Object.assign({},DEFS);
+let active='base';
+
+function toModel(s){
+  return {yB:s.yB/100,X:s.X,S:s.S,eta:s.eta,T4:s.T4,Pc3:s.Pc3,Tc3:s.Tc3,solv:s.solv,T3:s.T3,T5:s.T5,T10:s.T5,Te3:s.Te3,Tbot:s.Tbot,T6A:s.T6A,PC2:s.PC2,RR:s.RR,etaK:s.etaK,withE5:s.withE5,withTail:s.withTail};
+}
+const run=s=>AM.run(toModel(s));
+const base=run(DEFS);
+
+/* ---------- indicadores ---------- */
+function kpis(o){
+  const E=o.E,S=o.S;
+  const rec=-(E.R1.Q+E.IC2.Q+E.OX.Q), dem=E.IC1.Q+E.C2.Qreb;
+  return {
+    amKg:S['7'].MAl*AM.SP.MA.M, amKmol:S['7'].MAl, Y:o.p.X*o.p.S*o.p.eta,
+    qR1:-kW(E.R1.Q), wTot:kW(o.glob.sumW), rec:kW(rec), dem:kW(dem), net:kW(rec-dem),
+    qTot:-kW(o.glob.sumQ)
+  };
+}
+const KDEF=[
+  ['amKg','AM recuperado',v=>fmt(v,1),'kg/h',1],
+  ['Y','Rendimiento global Y',fY,'mol AM / mol C₄H₁₀',1],
+  ['qR1','Calor cedido por R-1',v=>fmt(v,0),'kW al baño de sales',0],
+  ['wTot','Potencia de compresión',v=>fmt(v,0),'kW (B-1 + K-1)',-1],
+  ['rec','Calor recuperable',v=>fmt(v,0),'kW (R-1 + IC-2 + oxidador)',1],
+  ['dem','Demanda térmica',v=>fmt(v,0),'kW (IC-1 + rehervidor)',-1]
+];
+function delta(cur,bas,good){
+  if(Math.abs(bas)<1e-9)return '';
+  const p=(cur-bas)/Math.abs(bas)*100;
+  if(Math.abs(p)<0.05)return '<span class="dl">= caso base</span>';
+  const up=p>0,cls=good===0?'neu':((up===(good>0))?'good':'bad');
+  return '<span class="dl '+cls+'">'+(up?'▲ +':'▼ −')+Math.abs(p).toFixed(1)+' %</span>';
+}
+
+/* ---------- controles ---------- */
+function buildSliders(id,list){
+  const box=$(id);box.innerHTML='';
+  list.forEach(([k,lab,mn,mx,sp,f])=>{
+    const d=document.createElement('div');d.className='sl';
+    d.innerHTML='<label for="s_'+k+'"><span>'+lab+'</span><output id="o_'+k+'"></output></label><input type="range" id="s_'+k+'" min="'+mn+'" max="'+mx+'" step="'+sp+'" value="'+st[k]+'">';
+    box.appendChild(d);
+    const inp=$('input',d);
+    inp.addEventListener('input',()=>{st[k]=+inp.value;active='custom';update()});
+  });
+}
+buildSliders('#s-main',SL.main);buildSliders('#s-c3',SL.c3);buildSliders('#s-adv',SL.adv);
+const allSl=[].concat(SL.main,SL.c3,SL.adv);
+function syncControls(){
+  allSl.forEach(([k,,,,,f])=>{$('#s_'+k).value=st[k];$('#o_'+k).textContent=f(st[k])});
+  $('#swE5').checked=st.withE5;$('#swTail').checked=st.withTail;
+  $$('#presets .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===active));
+}
+$('#swE5').onchange=e=>{st.withE5=e.target.checked;active='custom';update()};
+$('#swTail').onchange=e=>{st.withTail=e.target.checked;active='custom';update()};
+$('#reset').onclick=()=>applyPreset('base');
+function applyPreset(id){
+  const p=PRESETS.find(x=>x.id===id);
+  st=Object.assign({},DEFS,p.o);active=id;update();
+}
+const pr=$('#presets');
+PRESETS.forEach(p=>{
+  const b=document.createElement('button');b.className='chip';b.dataset.id=p.id;b.textContent=p.n;b.title=p.d;
+  b.onclick=()=>applyPreset(p.id);pr.appendChild(b);
+});
+
+/* ---------- pestañas ---------- */
+const tabs=$$('#tabs .tab');let curTab='pMat';
+function selTab(b){
+  curTab=b.dataset.p;
+  tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.dataset.p).hidden=!on});
+  render();
+}
+tabs.forEach((b,i)=>{
+  b.onclick=()=>selTab(b);
+  b.onkeydown=e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%tabs.length;if(e.key==='ArrowLeft')j=(i+tabs.length-1)%tabs.length;if(j!==null){e.preventDefault();tabs[j].focus();selTab(tabs[j])}};
+});
+
+/* ---------- datos de corrientes ---------- */
+const NAMES={'0':'Aire fresco','1A':'Aire comprimido (B-1)','1B':'n-Butano fresco','2':'Descarga del MIXER','3':'Entrada a R-1','4':'Salida de R-1','5':'Entrada a C-1','6':'Fondo de C-1','6A':'Alimentación a C-2','7':'AM refinado','8':'DBP regenerado','8A':'DBP tras E-5','8B':'DBP tras bomba P-1','10':'DBP a C-1','11':'Tope de C-1','12':'Gas limpio tras S-1','12A':'Descarga de K-1','12B':'Salida de E-3','13':'Condensado de C-3','14':'Vapor a oxidador','15':'Reciclo de n-butano','16':'Agua a efluentes','17':'Purga de AM (S-1)','19':'Gases a chimenea'};
+const ORDER=['0','1A','1B','2','3','4','5','6','6A','7','8','8A','8B','10','11','12','12A','12B','13','14','15','16','17','19'];
+const COLS=['B','O','N','MA','W','C','DBP'];
+function comp(s){
+  const r={B:0,O:0,N:0,MA:0,W:0,C:0,DBP:0};
+  if(s.c)for(const k of AM.KEYS)r[k]+=s.c[k]||0;
+  if(s.MAl)r.MA+=s.MAl;if(s.MAs)r.MA+=s.MAs;if(s.Wl)r.W+=s.Wl;if(s.DBP)r.DBP+=s.DBP;
+  return r;
+}
+function rows(o){
+  const out=[];
+  ORDER.forEach(k=>{
+    const s=o.S[k];if(!s)return;
+    const c=comp(s);const F=COLS.reduce((a,q)=>a+c[q],0);
+    const W=o.mass(k);
+    let ph=s.ph==='G+L'?'G+L':s.ph;
+    out.push({k,name:NAMES[k],ph,T:s.T,P:pOf(o,k),c,F,W,H:s.H});
+  });
+  return out;
+}
+function pOf(o,k){
+  const p=o.p;
+  return {'0':1.013,'1A':p.Pair,'1B':p.Pair,'2':p.Pair,'3':p.Pair-0.05,'4':1.6,'5':1.5,'6':1.5,'6A':1.5,'7':p.PC2,'8':p.PC2,'8A':p.PC2,'8B':p.PC2+p.dP,'10':2.0,'11':1.3,'12':p.P12,'12A':p.Pc3,'12B':p.Pc3,'13':p.Pc3,'14':p.withTail?p.Pc3:p.P12,'16':1.013,'17':p.P12,'19':1.013}[k];
+}
+
+/* ---------- materia ---------- */
+const SPN=['C₄H₁₀','O₂','N₂','AM','H₂O','CO₂','DBP'];
+function renderMat(o){
+  const x=o.xi1,y=o.xi2,B=o.p.F*o.p.yB;
+  const parts=[['AM recuperado',o.p.eta*x/B*100,'#c8102e'],['AM perdido en S-1',(1-o.p.eta)*x/B*100,'#0d0d0d'],['CO₂',y/B*100,'#6b6b6b'],['n-butano sin convertir',(1-o.p.X)*100,'#c9c4ba']];
+  $('#cstack').innerHTML=parts.map(p=>'<div style="width:'+p[1]+'%;background:'+p[2]+'" title="'+p[0]+': '+p[1].toFixed(1)+' %"></div>').join('');
+  $('#clg').innerHTML=parts.map(p=>'<span><i style="background:'+p[2]+'"></i>'+p[0]+' '+p[1].toFixed(1)+' %</span>').join('');
+  let h='<thead><tr><th>Corr.</th><th class="l">Descripción</th><th>Fase</th><th>T (°C)</th><th>P (bar)</th><th>F (kmol/h)</th><th>W (kg/h)</th>'+SPN.map(s=>'<th>'+s+'</th>').join('')+'<th>Ĥ (MJ/h)</th></tr></thead><tbody>';
+  rows(o).forEach(r=>{
+    h+='<tr><td><b>'+r.k+'</b></td><td class="l">'+r.name+'</td><td><span class="ph '+(r.ph==='S'?'S':r.ph==='L'?'L':r.ph==='G'?'G':'M')+'">'+r.ph+'</span></td><td>'+(r.T===undefined?'–':fmt(r.T,2))+'</td><td>'+(r.P===undefined?'–':fmt(r.P,3))+'</td><td>'+fmt(r.F,3)+'</td><td>'+fmt(r.W,3)+'</td>';
+    COLS.forEach(q=>{h+=Math.abs(r.c[q])<1e-9?'<td class="z">–</td>':'<td>'+fmt(r.c[q],3)+'</td>'});
+    h+='<td>'+(r.H===undefined?'–':fmt(r.H,2))+'</td></tr>';
+  });
+  $('#tMat').innerHTML=h+'</tbody>';
+}
+$('#csv').onclick=()=>{
+  const o=run(st);
+  const L=[['Corriente','Descripcion','Fase','T_C','P_bar','F_kmolh','W_kgh','C4H10','O2','N2','AM','H2O','CO2','DBP','H_MJh'].join(',')];
+  rows(o).forEach(r=>L.push([r.k,'"'+r.name+'"',r.ph,r.T===undefined?'':r.T.toFixed(2),r.P===undefined?'':r.P.toFixed(3),r.F.toFixed(3),r.W.toFixed(3)].concat(COLS.map(q=>r.c[q].toFixed(3)),[r.H===undefined?'':r.H.toFixed(2)]).join(',')));
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\n')],{type:'text/csv'}));a.download='tabla_maestra.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+/* ---------- energía ---------- */
+const EQL=[
+ ['B-1*','B1','0','1A','Motor eléctrico'],['MIXER','MIX','1A, 1B, 15','2','–'],['IC-1','IC1','2','3','Vapor o calor de IC-2'],
+ ['R-1','R1','3','4','Sales fundidas → vapor'],['IC-2','IC2','4','5','Generación de vapor / agua'],['C-1','C1','5, 10','6, 11','Adiabático'],
+ ['S-1','S1','11','12, 17','Agua de enfriamiento'],['K-1*','K1','12','12A','Motor eléctrico'],['E-3*','E3','12A','12B','Agua de enfriamiento'],
+ ['C-3','C3','12B','13, 14','Agua refrigerada'],['C-4','C4','13','15, 16','–'],['OX/HRSG*','OX','14','19','Generación de vapor'],
+ ['E-5*','E5','6, 8','6A, 8A','Recuperación interna'],['C-2','C2','6A','7, 8','Rehervidor / condensador'],['P-1*','P1','8A','8B','Motor eléctrico'],['IC-3*','IC3','8B','10','Agua de enfriamiento']
+];
+function eqVal(o,k){
+  const e=o.E[k];if(!e)return null;
+  const q=kW(e.Q||0),w=kW(e.W||0);
+  if(k==='E5')return {q:0,w:0,v:0,t:'rem',note:'interno '+fmt(kW(e.Q),0)};
+  if(Math.abs(w)>1e-6)return {q:0,w,v:w,t:'w'};
+  if(Math.abs(q)<1e-3)return {q:0,w:0,v:0,t:'rem'};
+  return {q,w:0,v:q,t:q<0?'rem':'add',note:k==='C2'?'reb. '+fmt(kW(e.Qreb),0)+' · cond. '+fmt(kW(e.Qcond),0):''};
+}
+function renderEn(o){
+  const rowsE=EQL.map(r=>({lab:r[0],k:r[1],cur:eqVal(o,r[1]),bas:eqVal(base,r[1])}));
+  const vals=[];rowsE.forEach(r=>{if(r.cur)vals.push(r.cur.v);if(r.bas)vals.push(r.bas.v)});
+  const mn=Math.min(0,...vals),mx=Math.max(0,...vals),span=(mx-mn)||1;
+  const pos=v=>((v-mn)/span*100);
+  let h='';
+  rowsE.forEach(r=>{
+    if(!r.cur){h+='<div class="erow"><span class="en" style="color:#a29d93">'+r.lab+'</span><div class="etrack"><i class="zero" style="left:'+pos(0)+'%"></i></div><span class="ev" style="color:#a29d93">omitido</span></div>';return}
+    const v=r.cur.v,l=Math.min(pos(0),pos(v)),w=Math.abs(pos(v)-pos(0));
+    const cls=r.cur.t==='w'?'b-w':(r.cur.t==='add'?'b-add':'b-rem');
+    h+='<div class="erow"><span class="en">'+r.lab+'</span><div class="etrack"><i class="zero" style="left:'+pos(0)+'%"></i><b class="'+cls+'" style="left:'+l+'%;width:'+w+'%"></b>'+(r.bas?'<u style="left:'+pos(r.bas.v)+'%"></u>':'')+'</div><span class="ev">'+(r.cur.note&&r.k==='E5'?'('+fmt(kW(o.E.E5.Q),0)+')':fmt(v,0))+'</span></div>';
+  });
+  $('#ebars').innerHTML=h;
+  const k=kpis(o),kb=kpis(base);
+  $('#egrid').innerHTML=[
+    ['Calor retirado total',fmt(k.qTot,0)+' kW'],['Trabajo total',fmt(k.wTot,0)+' kW'],
+    ['Calor recuperable a T útil',fmt(k.rec,0)+' kW'],['Demanda (IC-1 + rehervidor)',fmt(k.dem,0)+' kW'],
+    ['Balance neto de vapor',(k.net>=0?'+':'−')+fmt(Math.abs(k.net),0)+' kW'],['Aproximaciones en E-5',o.p.withE5?fmt(o.E.E5.approachHot,1)+' K / '+fmt(o.E.E5.approachCold,1)+' K':'sin E-5']
+  ].map(a=>'<div class="mini"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('');
+  let t='<thead><tr><th>Equipo</th><th class="l">Entra → sale</th><th>Q (MJ/h)</th><th>Q (kW)</th><th>W (MJ/h)</th><th>W (kW)</th><th class="l">Servicio</th></tr></thead><tbody>';
+  rowsE.forEach((r,i)=>{
+    const e=o.E[r.k],m=EQL[i];
+    if(!e){t+='<tr class="off"><td><b>'+m[0]+'</b></td><td class="l">'+m[2]+' → '+m[3]+'</td><td colspan="4" style="text-align:center">omitido en este escenario</td><td class="l">'+m[4]+'</td></tr>';return}
+    const q=r.k==='E5'?0:(e.Q||0),w=e.W||0;
+    t+='<tr><td><b>'+m[0]+'</b></td><td class="l">'+m[2]+' → '+m[3]+'</td><td>'+(r.k==='E5'?'0':fmt(q,2))+'</td><td>'+(r.k==='E5'?'0':fmt(kW(q),1))+'</td><td>'+(w?fmt(w,2):'0')+'</td><td>'+(w?fmt(kW(w),1):'0')+'</td><td class="l">'+m[4]+(r.k==='E5'?' ('+fmt(kW(e.Q),0)+' kW)':'')+(r.k==='C2'?' · reb. '+fmt(e.Qreb,0)+' / cond. '+fmt(e.Qcond,0)+' MJ/h':'')+'</td></tr>';
+  });
+  const tq=o.glob.sumQ,tw=o.glob.sumW-(o.E.P1?0:0);
+  t+='<tr><td><b>Total</b></td><td class="l">sin P-1</td><td>'+fmt(tq,2)+'</td><td>'+fmt(kW(tq),1)+'</td><td>'+fmt(tw,2)+'</td><td>'+fmt(kW(tw),1)+'</td><td class="l">ΔĤ planta = '+fmt(o.glob.dH,2)+' MJ/h</td></tr></tbody>';
+  $('#tEn').innerHTML=t;
+}
+
+/* ---------- C-3 y reciclo ---------- */
+function renderC3(o){
+  const L=o.loop,c12=o.S['12'].c,F12=AM.nTot(c12);
+  const yb=c12.B/F12,pB=yb*o.p.Pc3,sat=pB/L.PsB;
+  const Preq=L.PsB/yb,Treq=AM.antT(AM.K.ant.B,pB)-273.15;
+  $('#c3k').innerHTML=[
+    ['Presión parcial del n-butano',fmt(pB,4)+' bar'],['Presión de saturación a '+fmt(o.p.Tc3,1)+' °C',fmt(L.PsB,4)+' bar'],
+    ['Grado de saturación',fmt(sat,4)],['Presión necesaria para condensar',fmt(Preq,0)+' bar'],
+    ['Temperatura necesaria a '+fmt(o.p.Pc3,1)+' bar',fmt(Treq,0)+' °C (extrapolación)']
+  ].map(a=>'<div class="mini"><small>'+a[0]+'</small><b>'+a[1]+'</b></div>').join('');
+  // regla logarítmica
+  const W=640,H=86,l=24,r=616,lo=-3,hi=3;
+  const X=v=>l+(Math.log10(v)-lo)/(hi-lo)*(r-l);
+  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Presión parcial frente a presión de saturación en escala logarítmica"><line x1="'+l+'" x2="'+r+'" y1="48" y2="48" stroke="#6b6b6b" stroke-width="2"/>';
+  for(let e=lo;e<=hi;e++){s+='<line x1="'+X(Math.pow(10,e))+'" x2="'+X(Math.pow(10,e))+'" y1="43" y2="53" stroke="#6b6b6b"/><text x="'+X(Math.pow(10,e))+'" y="70" text-anchor="middle">10'+(e<0?'⁻':'')+['⁰','¹','²','³'][Math.abs(e)]+'</text>'}
+  const xp=X(Math.max(pB,1e-3)),xs=X(Math.min(Math.max(L.PsB,1e-3),1e3));
+  s+='<circle cx="'+xp+'" cy="48" r="7" fill="#0d0d0d"/><text x="'+xp+'" y="30" text-anchor="middle" style="fill:#0d0d0d;font-weight:600">p = '+fmt(pB,4)+'</text>';
+  s+='<circle cx="'+xs+'" cy="48" r="7" fill="#c8102e"/><text x="'+xs+'" y="30" text-anchor="middle" style="fill:#c8102e;font-weight:600">P<tspan baseline-shift="sub" font-size="8">sat</tspan> = '+fmt(L.PsB,3)+'</text>';
+  s+='<text x="'+r+'" y="84" text-anchor="end">bar (escala log)</text></svg>';
+  $('#ruler').innerHTML=s;
+  const v=$('#c3v');
+  if(sat>=1){v.className='verd bad';v.innerHTML='<b>El n-butano condensaría.</b> p ≥ P<sup>sat</sup>: la hipótesis R = 0 ya no vale y habría que resolver el lazo de reciclo; las tablas de este panel asumen R = 0.'}
+  else{v.className='verd'+(sat>0.3?' warn':'');v.innerHTML='<b>No condensa: R = 0.</b> El n-butano está subsaturado ('+fmt(sat*100,2)+' % de la saturación). Condensarlo exigiría ≈ '+fmt(Preq,0)+' bar a '+fmt(o.p.Tc3,1)+' °C, por eso la planta opera en paso único con incineración del gas de cola.'}
+  // gráfico del lazo
+  const Rr=L.Rroot,Rm=L.Rmax;
+  const xmax=Math.max(Rm*2,Rr>0?Rr*1.15:0,100),f=x=>L.c0+L.c1*x;
+  const ys=[0,xmax,f(0),f(xmax)],ymin=Math.min(...ys),ymax=Math.max(...ys);
+  const w=640,h=300,pl=56,pr=14,pt=14,pb=36;
+  const gx=x=>pl+x/xmax*(w-pl-pr),gy=y=>pt+(ymax-y)/(ymax-ymin)*(h-pt-pb);
+  let g='<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Cierre del lazo de reciclo: L(R) frente a la diagonal">';
+  g+='<rect x="'+gx(0)+'" y="'+pt+'" width="'+Math.max(2,gx(Math.max(Rm,0))-gx(0))+'" height="'+(h-pt-pb)+'" fill="#c8102e" opacity=".12"/>';
+  g+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+gy(0)+'" y2="'+gy(0)+'" stroke="#6b6b6b"/>';
+  for(let i=0;i<=4;i++){const xv=xmax*i/4;g+='<text x="'+gx(xv)+'" y="'+(h-pb+16)+'" text-anchor="middle">'+fmt(xv,0)+'</text>'}
+  for(let i=0;i<=4;i++){const yv=ymin+(ymax-ymin)*i/4;g+='<line x1="'+pl+'" x2="'+(w-pr)+'" y1="'+gy(yv)+'" y2="'+gy(yv)+'" stroke="#e6e2db"/><text x="'+(pl-6)+'" y="'+(gy(yv)+4)+'" text-anchor="end">'+fmt(yv,0)+'</text>'}
+  g+='<line x1="'+gx(0)+'" x2="'+gx(xmax)+'" y1="'+gy(0)+'" y2="'+gy(xmax)+'" stroke="#0d0d0d" stroke-width="2.5"/>';
+  g+='<line x1="'+gx(0)+'" x2="'+gx(xmax)+'" y1="'+gy(f(0))+'" y2="'+gy(f(xmax))+'" stroke="#c8102e" stroke-width="2.5"/>';
+  g+='<text x="'+(gx(xmax)-6)+'" y="'+(gy(xmax)+16)+'" text-anchor="end" style="fill:#0d0d0d;font-weight:600">y = R</text>';
+  g+='<text x="'+(gx(xmax)-6)+'" y="'+(gy(f(xmax))+(f(xmax)>xmax?-8:16))+'" text-anchor="end" style="fill:#c8102e;font-weight:600">y = L(R)</text>';
+  if(Rr>0&&Rr<=xmax)g+='<circle cx="'+gx(Rr)+'" cy="'+gy(Rr)+'" r="6" fill="#fff" stroke="#0d0d0d" stroke-width="3"/>';
+  g+='<text x="'+((pl+w-pr)/2)+'" y="'+(h-4)+'" text-anchor="middle">R (kmol/h)</text></svg>';
+  $('#rplot').innerHTML=g;
+  const okRoot=Rr>=0&&Rr<=Rm;
+  $('#rk').innerHTML=[
+    ['L(R) = c₀ + c₁·R','c₀ = '+fmt(L.c0,3)+' · c₁ = '+fmt(L.c1,4)],
+    ['Raíz algebraica R*',fmt(Rr,3)+' kmol/h'],
+    ['Cota de oxígeno R ≤',fmt(Rm,3)+' kmol/h'],
+    ['O₂ a la salida de R-1 con R*',fmt(L.O2atRoot,1)+' kmol/h'+(okRoot?'':' → inadmisible')]
+  ].map(a=>'<div class="mini"><small>'+a[0]+'</small><b style="font-size:1rem">'+a[1]+'</b></div>').join('');
+}
+
+/* ---------- escenarios ---------- */
+function renderEsc(){
+  let h='<thead><tr><th class="l">Escenario</th><th>AM (kg/h)</th><th>Y</th><th>Q R-1 (kW)</th><th>Compresión (kW)</th><th>Recuperable (kW)</th><th>Demanda (kW)</th><th>Δ AM</th><th>Δ compresión</th></tr></thead><tbody>';
+  const kb=kpis(base);
+  PRESETS.forEach(p=>{
+    const s=Object.assign({},DEFS,p.o),k=kpis(run(s));
+    const pc=(a,b)=>Math.abs(b)<1e-9?'–':(Math.abs(a-b)/Math.abs(b)<5e-4?'=':((a>b?'+':'−')+(Math.abs(a-b)/Math.abs(b)*100).toFixed(1)+' %'));
+    h+='<tr class="'+(p.id===active?'sel':'')+'" data-id="'+p.id+'" style="cursor:pointer" tabindex="0"><td class="l"><b>'+p.n+'</b><br><span style="color:var(--muted);font-size:.78rem">'+p.d+'</span></td><td>'+fmt(k.amKg,1)+'</td><td>'+fY(k.Y)+'</td><td>'+fmt(k.qR1,0)+'</td><td>'+fmt(k.wTot,0)+'</td><td>'+fmt(k.rec,0)+'</td><td>'+fmt(k.dem,0)+'</td><td>'+pc(k.amKg,kb.amKg)+'</td><td>'+pc(k.wTot,kb.wTot)+'</td></tr>';
+  });
+  const t=$('#tEsc');t.innerHTML=h+'</tbody>';
+  $$('tbody tr',t).forEach(tr=>{tr.onclick=()=>applyPreset(tr.dataset.id);tr.onkeydown=e=>{if(e.key==='Enter')applyPreset(tr.dataset.id)}});
+}
+
+/* ---------- verificación ---------- */
+const ATOMS={B:{C:4,H:10},O:{O:2},N:{N:2},MA:{C:4,H:2,O:3},W:{H:2,O:1},C:{C:1,O:2}};
+function atomsOf(o,keys){
+  const a={C:0,H:0,O:0,N:0};
+  keys.forEach(k=>{const s=o.S[k];if(!s)return;const c=comp(s);for(const sp in ATOMS)for(const el in ATOMS[sp])a[el]+=c[sp]*ATOMS[sp][el]});
+  return a;
+}
+function checks(o){
+  const L=[],p=o.p,S=o.S,E=o.E;
+  const add=(g,t,val,exp,st,x)=>L.push({g,t,val,exp,st,x});
+  const ai=atomsOf(o,['0','1B']),ao=atomsOf(o,['6','14','16','17']);
+  ['C','H','O','N'].forEach(el=>{const d=ai[el]-ao[el];add('Materia','Balance atómico de '+el,fmt(d,6)+' kmol/h','0',Math.abs(d)<1e-6?'ok':'bad')});
+  const Win=o.mass('0')+o.mass('1B')+o.W.W10,Wout=o.mass('6')+o.mass('14')+(S['16']?o.mass('16'):0)+o.mass('17');
+  const A=AM.SP,dM1=A.B.M+3.5*A.O.M-A.MA.M-4*A.W.M,dM2=A.B.M+6.5*A.O.M-4*A.C.M-5*A.W.M,pred=o.xi1*dM1+o.xi2*dM2;
+  add('Materia','Cierre másico explicado por las masas molares','Δ = '+fmt(Win-Wout,4)+' kg/h','predicho '+fmt(pred,4),Math.abs(Win-Wout-pred)<1e-6?'ok':'bad','Las masas molares de la especificación no conservan exactamente la masa en las reacciones.');
+  add('Materia','O₂ no negativo a la salida de R-1',fmt(o.S['4'].c.O,3)+' kmol/h','≥ 0',o.S['4'].c.O>=0?'ok':'bad');
+  const c12=S['12'].c,F12=AM.nTot(c12),pB=c12.B/F12*p.Pc3;
+  add('Materia','n-butano subsaturado en C-3 (R = 0)','p/P^sat = '+fmt(pB/o.loop.PsB,4),'< 1',pB<o.loop.PsB?'ok':'bad');
+  const pw12=c12.W/F12*p.P12,ps45=AM.psatW(p.T5);
+  add('Materia','Agua sin condensar antes de S-1 / K-1',fmt(pw12,4)+' bar','< '+fmt(ps45,4)+' bar',pw12<ps45?'ok':'warn','Si el agua condensa a esta presión y temperatura, la hipótesis de fase única de la especificación no se cumple.');
+  add('Energía','Cierre energético global','residuo '+fmt(o.glob.resid,6)+' MJ/h','0',Math.abs(o.glob.resid)<0.01?'ok':'bad','ΣĤ salida − ΣĤ entrada = ΣQ + ΣW.');
+  add('Energía','Residuo adiabático del MIXER',fmt(E.MIX.Q,6)+' MJ/h','0',Math.abs(E.MIX.Q)<0.01?'ok':'bad');
+  add('Energía','Residuo adiabático de C-1',fmt(E.C1.Q,6)+' MJ/h','0',Math.abs(E.C1.Q)<0.01?'ok':'bad');
+  add('Energía','Residuo de entropía de B-1',fmt(o.B1.entResid,8)+' MJ/K·h','0',Math.abs(o.B1.entResid)<1e-5?'ok':'bad');
+  if(o.K1)add('Energía','Residuo de entropía de K-1',fmt(o.K1.entResid,8)+' MJ/K·h','0',Math.abs(o.K1.entResid)<1e-5?'ok':'bad');
+  const out=S['14'],c19=S['19'].c;
+  add('Energía','T adiabática del oxidador',fmt(E.OX.Tad,1)+' °C','H(Tad) = H(14)',Math.abs(AM.Hgas(c19,E.OX.Tad)-out.H)<1e-3?'ok':'bad');
+  if(p.withE5)add('Energía','Aproximaciones mínimas en E-5',fmt(Math.min(E.E5.approachHot,E.E5.approachCold),1)+' K','≥ 10 K',Math.min(E.E5.approachHot,E.E5.approachCold)>=10?'ok':'warn');
+  // advertencias de diseño
+  add('Diseño','Alimentación frente al LII del n-butano',fmt(p.yB*100,2)+' % mol','≤ 1.8 %',p.yB*100<=1.8+1e-9?'ok':'warn','El LII ambiental es 1.8 % vol y baja con la temperatura; a 2.0 % se requieren enclavamientos y análisis en línea.');
+  const pAM=o.xi1/AM.nTot(S['5'].c)*1.5,psAM=AM.antP(AM.K.ant.MA,p.T5+273.15),dew=AM.antT(AM.K.ant.MA,pAM)-273.15;
+  add('Diseño','AM sin desublimar en IC-2 (corriente 5)','p/P^sat = '+fmt(pAM/psAM,1)+' · rocío '+fmt(dew,1)+' °C','< 1',pAM<psAM?'ok':'warn','Con la presión de la corriente 5 (1.5 bar) el AM está sobresaturado a la salida de IC-2; la fase única es una idealización de la especificación.');
+  const Tk=p.Tc3+273.15;
+  add('Diseño','Antoine del n-butano en la T de C-3',fmt(Tk,1)+' K','272.66–425 K',(Tk>=272.66&&Tk<=425)?'ok':'warn');
+  add('Diseño','Antoine del AM en la T de IC-2',fmt(p.T5+273.15,1)+' K','317–475 K',(p.T5+273.15>=317&&p.T5+273.15<=475)?'ok':'warn');
+  add('Diseño','C<sub>p</sub> del DBP (medido hasta 360 K)',fmt(p.Tbot+273.15,1)+' K','≤ 360 K',p.Tbot+273.15<=360?'ok':'warn','Se supone constante y se extrapola hasta la temperatura de fondo de C-2.');
+  return L;
+}
+function renderVer(o){
+  const L=checks(o);
+  const n={ok:0,warn:0,bad:0};L.forEach(c=>n[c.st]++);
+  const lab={ok:'CONFORME',warn:'ADVERTENCIA',bad:'REVISAR'};
+  let h='<h3>'+n.ok+' de '+L.length+' comprobaciones conformes'+(n.warn?' · '+n.warn+(n.warn>1?' advertencias':' advertencia'):'')+(n.bad?' · '+n.bad+' por revisar':'')+'</h3><p style="margin:0;color:var(--muted);font-size:.9rem">Las advertencias del caso base son limitaciones que el informe ya reconoce (LII, desublimación en IC-2, Cp del DBP). Las comprobaciones de datos contra NIST están en la hoja <i>Verificacion</i> del Excel.</p>';
+  let g='';
+  L.forEach(c=>{
+    if(c.g!==g){g=c.g;h+='<div class="chead">'+g+'</div>'}
+    h+='<div class="chk"><span class="st '+c.st+'">'+lab[c.st]+'</span><span>'+c.t+'</span><span class="v">'+c.val+'</span>'+(c.x?'<span class="x">'+c.x+(c.exp?' Esperado: '+c.exp+'.':'')+'</span>':'')+'</div>';
+  });
+  $('#vbox').innerHTML=h;
+  return n;
+}
+
+/* ---------- indicadores e insights ---------- */
+function renderKPIs(o,k,kb){
+  $('#kpis').innerHTML=KDEF.map(d=>'<div class="kpi"><small>'+d[1]+'</small><b>'+d[2](k[d[0]])+'</b><span class="u">'+d[3]+'</span><br>'+delta(k[d[0]],kb[d[0]],d[4])+'</div>').join('');
+  $('#miniBar').innerHTML=[['AM kg/h',fmt(k.amKg,0)],['Q R-1 kW',fmt(k.qR1,0)],['Compresión kW',fmt(k.wTot,0)]].map(a=>'<div>'+a[0]+'<b>'+a[1]+'</b></div>').join('');
+}
+function renderInsights(o,k,kb){
+  const L=[];
+  const same=JSON.stringify(st)===JSON.stringify(DEFS);
+  const pc=(a,b)=>(a>b?'+':'−')+(Math.abs(a-b)/Math.abs(b)*100).toFixed(1)+' %';
+  if(same){
+    L.push(['ok','Caso base del informe: se recuperan '+fmt(k.amKg,2)+' kg/h de AM con Y = '+fY(k.Y)+'; el reactor cede '+fmt(k.qR1,0)+' kW y la compresión consume '+fmt(k.wTot,0)+' kW.']);
+    L.push(['info','Cambia un parámetro o elige un escenario rápido y aquí aparecerá qué se mueve respecto de este punto de partida.']);
+  }else{
+    const g=[['amKg','AM recuperado',v=>fmt(v,1)+' kg/h'],['qR1','Calor cedido por R-1',v=>fmt(v,0)+' kW'],['wTot','Potencia de compresión',v=>fmt(v,0)+' kW'],['rec','Calor recuperable',v=>fmt(v,0)+' kW'],['dem','Demanda térmica',v=>fmt(v,0)+' kW']];
+    let any=false;
+    g.forEach(([key,lab,f])=>{if(Math.abs(k[key]-kb[key])>5e-3*Math.abs(kb[key])){any=true;L.push(['info',lab+': '+f(kb[key])+' → '+f(k[key])+' ('+pc(k[key],kb[key])+').'])}});
+    if(!any)L.push(['info','Los indicadores principales no cambian de forma apreciable con estos valores.']);
+    L.push(['info','Balance neto de vapor: '+(k.net>=0?'+':'−')+fmt(Math.abs(k.net),0)+' kW (base '+(kb.net>=0?'+':'−')+fmt(Math.abs(kb.net),0)+' kW).']);
+  }
+  const ch=checks(o);
+  ch.filter(c=>c.st==='bad').forEach(c=>L.push(['bad',c.t+': '+c.val+'.']));
+  ch.filter(c=>c.st==='warn'&&!same).forEach(c=>L.push(['warn',c.t+': '+c.val+' (esperado '+c.exp+').']));
+  if(same)ch.filter(c=>c.st==='warn').forEach(c=>L.push(['warn',c.t+': '+c.val+'.']));
+  $('#ins').innerHTML=L.map(a=>'<li class="'+(a[0]==='info'?'':a[0])+'"><i>'+({ok:'✓',warn:'!',bad:'×',info:'i'})[a[0]]+'</i><span>'+a[1]+'</span></li>').join('');
+}
+
+/* ---------- ciclo de actualización ---------- */
+let cur;
+function render(){
+  if(!cur)return;
+  if(curTab==='pMat')renderMat(cur);
+  else if(curTab==='pEn')renderEn(cur);
+  else if(curTab==='pC3')renderC3(cur);
+  else if(curTab==='pEsc')renderEsc();
+  else if(curTab==='pVer')renderVer(cur);
+}
+function update(){
+  cur=run(st);
+  const k=kpis(cur),kb=kpis(base);
+  syncControls();renderKPIs(cur,k,kb);renderInsights(cur,k,kb);render();
+}
+update();
+
+/* ---------- ideas del resumen (con cifras del modelo) ---------- */
+(function(){
+  const k=kpis(base);
+  const noT=kpis(run(Object.assign({},DEFS,{withTail:false})));
+  const items=[
+    [fmt(k.amKmol,3)+' kmol/h','Producción de AM','1 225.22 kg/h con rendimiento global Y = 0.6248 mol por mol de n-butano.'],
+    ['R = 0','Sin reciclo','El n-butano está al 0.85 % de su saturación en C-3; la raíz algebraica R = 758.9 exige O₂ negativo y se descarta.'],
+    [fmt(k.rec/1000,1)+' MW','Calor recuperable','Frente a '+fmt(k.dem/1000,1)+' MW de demanda: la planta es exportadora neta de vapor.'],
+    ['−'+fmt((1-noT.wTot/k.wTot)*100,0)+' %','Compresión evitable','Suprimir el tren K-1/E-3/C-3 ahorra el 75 % del trabajo de compresión, porque sólo sirve para condensar agua.']
+  ];
+  $('#ideas').innerHTML=items.map(i=>'<article class="card reveal"><div class="big">'+i[0]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></article>').join('');
+  $$('#ideas .reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+})();
+
+/* ---------- barra inferior en móvil ---------- */
+if(io){
+  const mb=$('#miniBar'),sec=$('#dashboard');
+  new IntersectionObserver(es=>es.forEach(e=>mb.classList.toggle('on',e.isIntersecting)),{threshold:0.05}).observe(sec);
+}
+})();
+</script>
+</body>
+</html>
