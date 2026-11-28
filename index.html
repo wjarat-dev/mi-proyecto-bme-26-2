@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balance de Materia y Energía de una Planta de Producción de Anhídrido Maleico</title>
+<title>Proyecto de Anhídrido Maleico: balance de masa y energía</title>
 <meta name="description" content="Memoria de cálculo y tablero interactivo del balance de materia y energía de una planta de anhídrido maleico a partir de n-butano.">
 <meta name="theme-color" content="#0d0d0d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230d0d0d'/%3E%3Crect x='6' y='6' width='20' height='6' fill='%23c8102e'/%3E%3Crect x='6' y='16' width='20' height='3' fill='%23fff'/%3E%3Crect x='6' y='22' width='12' height='3' fill='%23fff'/%3E%3C/svg%3E">
@@ -42,13 +42,13 @@ sub,sup{line-height:0}
 .brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--mono);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .brand i{flex:none;width:12px;height:12px;background:var(--red)}
 .links{display:none;margin-left:auto;gap:1.4rem}
-.links a{color:#d9d6d0;text-decoration:none;font-size:.9rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
+.links a{white-space:nowrap;color:#d9d6d0;text-decoration:none;font-size:.9rem;font-weight:500;padding:.3rem 0;border-bottom:2px solid transparent}
 .links a:hover,.links a.cur{color:#fff;border-bottom-color:var(--red)}
 .burger{margin-left:auto;width:44px;height:44px;border:0;background:transparent;color:#fff;display:grid;place-items:center}
 .sheet{position:fixed;top:var(--head);left:0;right:0;background:var(--black);z-index:99;display:none;flex-direction:column;padding:.2rem 1rem 1rem;border-bottom:3px solid var(--red)}
 .sheet.on{display:flex}
 .sheet a{color:#fff;text-decoration:none;padding:.8rem .2rem;border-bottom:1px solid #333}
-@media(min-width:900px){.links{display:flex}.burger{display:none}.sheet{display:none!important}}
+@media(min-width:1160px){.links{display:flex}.burger{display:none}.sheet{display:none!important}}
 
 /* ---------- portada ---------- */
 .hero{background:var(--black);color:#fff;padding:calc(var(--head) + 4rem) 1.25rem 3.6rem;border-bottom:8px solid var(--red)}
@@ -220,6 +220,37 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 .info table{border-collapse:collapse;margin-top:.4rem;font-size:.85rem}
 .info td,.info th{padding:.15rem .9rem .15rem 0;text-align:left;font-weight:400}
 .info td{font-family:var(--mono)}
+
+/* ---------- carrusel ---------- */
+section.band.dark{background:var(--black);color:#fff;border-top:8px solid var(--red)}
+.dark .tag{border-top-color:#fff}
+.dark h2{color:#fff}
+.slider{margin-top:1.6rem}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #3a3a3a;border-left:6px solid var(--red);background:#171717}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:clamp(1.4rem,4vw,2.6rem);display:grid;gap:1rem 2.4rem;grid-template-columns:minmax(0,1fr);align-content:center;min-height:310px}
+@media(min-width:800px){.slide{grid-template-columns:190px minmax(0,1fr)}}
+.sl-n{font-family:var(--mono);font-weight:500;font-size:clamp(3rem,8vw,5.2rem);color:var(--red);line-height:1}
+.slide h3{font-weight:800;font-size:clamp(1.3rem,2.6vw,1.85rem);line-height:1.2;margin:0 0 .6rem;color:#fff}
+.slide p{margin:.4rem 0;color:#d9d6d0;font-family:var(--serif);font-size:1.1rem;max-width:46rem}
+.slide p.src{font-family:var(--mono);font-size:.76rem;color:#8d8981;margin-top:1rem}
+.slide .figs{display:flex;flex-wrap:wrap;gap:.6rem 1.8rem;margin-top:.9rem}
+.slide .figs span{font-family:var(--mono);font-size:.82rem;color:#bdb9b1}
+.slide .figs b{display:block;font-weight:500;font-size:1.35rem;color:#fff}
+.sl-ctl{display:flex;align-items:center;gap:1rem;margin-top:1rem}
+.sl-btn{width:44px;height:44px;border:2px solid #fff;background:transparent;color:#fff;font-size:1.2rem;border-radius:0;line-height:1}
+.sl-btn:hover{background:var(--red);border-color:var(--red)}
+.sl-dots{display:flex;gap:.3rem;flex:1;flex-wrap:wrap}
+.sl-dots button{width:30px;height:22px;border:0;padding:0;background:linear-gradient(#555,#555) center/100% 6px no-repeat}
+.sl-dots button[aria-current="true"]{background:linear-gradient(var(--red),var(--red)) center/100% 6px no-repeat}
+.dark .num{color:#d9d6d0}
+.fig .pl{stroke:var(--paper)}
+
+.brand .logo{height:32px;width:auto;flex:none}
+.contents{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--ink);border:1px solid var(--ink)}
+.contents li{background:var(--white);padding:.9rem 1.1rem;border-left:5px solid var(--red)}
+.contents b{display:block;font-weight:600}
+.contents span{color:var(--muted);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -227,15 +258,15 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 
 <header class="top">
   <a class="brand" href="#inicio">
-    <i></i>balance_materia_energia_AMrevis
+    <img class="logo" src="logo_uni.png" alt="UNI" onerror="this.remove()"><i></i>Proyecto de Anhídrido Maleico: balance de masa y energía
   </a>
   <nav class="links" id="links" aria-label="Secciones">
-    <a href="#resumen">Resumen</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación</a><a href="#archivos">Archivos</a>
+    <a href="#resumen">Resumen</a><a href="#importancia">Importancia</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a>
   </nav>
   <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></button>
 </header>
 <nav class="sheet" id="sheet" aria-label="Menú">
-  <a href="#resumen">Resumen</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a><a href="#sustentacion">Sustentación final</a><a href="#archivos">Archivos</a>
+  <a href="#resumen">Resumen</a><a href="#importancia">Importancia</a><a href="#diagrama">Diagrama</a><a href="#dashboard">Tablero de cálculo</a><a href="#avances">Avances</a>
 </nav>
 
 <main>
@@ -244,10 +275,10 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
     <div class="bar"></div>
     <h1>Balance de Materia y Energía de una Planta de Producción de Anhídrido Maleico a partir de n-Butano: Memoria de Cálculo</h1>
     <p class="sub">Planta continua que oxida n-butano sobre pirofosfato de vanadilo, absorbe el producto en ftalato de dibutilo y recupera el calor. Más abajo puedes cambiar los parámetros del cálculo y ver qué ocurre.</p>
-    <p class="authors"><span>Wilfredo Stefano Jara Ticona<b class="num">20244794K</b></span><span>Moreno Cisneros Emerson Renildo</span></p>
+    <p class="authors"><span>Jara Ticona Wilfredo Stefano<b class="num">20244794K</b></span><span>Moreno Cisneros Emerson Renildo<b class="num">20252699C</b></span></p>
     <div class="cta">
       <a class="btn" href="#dashboard">Ir al tablero de cálculo</a>
-      <a class="btn ghost" href="#sustentacion">Ver sustentación final</a>
+      <a class="btn ghost" href="#avances">Ver avances y archivos</a>
     </div>
   </div>
 </section>
@@ -261,9 +292,25 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
   </div>
 </section>
 
+<section class="band dark" id="importancia">
+  <div class="wrap">
+    <p class="tag"><b>02</b>Importancia del AM</p>
+    <h2>Por qué importa producir anhídrido maleico</h2>
+    <div class="slider" role="region" aria-roledescription="carrusel" aria-label="Importancia del anhídrido maleico">
+      <div class="slides" id="slides" tabindex="0"></div>
+      <div class="sl-ctl">
+        <button class="sl-btn" id="slPrev" aria-label="Diapositiva anterior">&larr;</button>
+        <div class="sl-dots" id="slDots"></div>
+        <span class="num" id="slCount">1 / 6</span>
+        <button class="sl-btn" id="slNext" aria-label="Diapositiva siguiente">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="diagrama">
   <div class="wrap">
-    <p class="tag"><b>02</b>Diagrama de flujo</p>
+    <p class="tag"><b>03</b>Diagrama de flujo</p>
     <h2>Diagrama de flujo de la planta</h2>
     <p class="lead">El borde continuo marca los equipos de la especificación; el borde rojo discontinuo, los siete que el informe añade para que el proceso sea operable. Pulsa un equipo o el rótulo de una corriente. Los datos corresponden al escenario activo en el tablero de cálculo.</p>
     <div class="fig">
@@ -286,7 +333,7 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 <!-- ================= DASHBOARD ================= -->
 <section class="band" id="dashboard">
   <div class="wrap">
-    <p class="tag"><b>03</b>Tablero de cálculo</p>
+    <p class="tag"><b>04</b>Tablero de cálculo</p>
     <h2>¿Qué pasa si cambia un parámetro?</h2>
     <p class="lead">Es el mismo modelo del informe y del Excel, programado en esta página. Al mover un control se recalcula todo y cada indicador se compara con el caso base.</p>
 
@@ -360,31 +407,20 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 
 <section class="band alt" id="avances">
   <div class="wrap">
-    <p class="tag"><b>04</b>Avances</p>
-    <h2>Avances del proyecto</h2>
-    <div class="link-card reveal" style="margin-top:1.2rem">
-      <div><h3>Carpeta con los avances</h3></div>
+    <p class="tag"><b>05</b>Avances y material</p>
+    <h2>Todo el material del proyecto está en una carpeta de Drive</h2>
+    <p class="lead">La carpeta reúne los siguientes archivos:</p>
+    <ul class="contents">
+      <li><b>Excel de cálculo</b><span>Hoja con fórmulas activas del balance de materia y energía.</span></li>
+      <li><b>Diapositivas de la exposición</b><span>Presentación usada en la sustentación.</span></li>
+      <li><b>Proyecto</b><span>Informe completo, en PDF y en LaTeX.</span></li>
+      <li><b>Código de este sitio web</b><span>Archivo index.html con el tablero de cálculo.</span></li>
+      <li><b>Video de la sustentación</b><span>Grabación de la exposición final.</span></li>
+      <li><b>Póster en formato ABET</b><span>Resumen del proyecto en formato de póster.</span></li>
+    </ul>
+    <div class="link-card" style="margin-top:1.4rem">
+      <div><h3>Carpeta de Google Drive</h3></div>
       <a class="btn" id="lnkAvances" target="_blank" rel="noopener">Abrir carpeta</a>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="sustentacion">
-  <div class="wrap">
-    <p class="tag"><b>05</b>Sustentación final</p>
-    <h2>Sustentación en video</h2>
-    <div class="video reveal" id="video" style="margin-top:1.2rem"></div>
-  </div>
-</section>
-
-<section class="band alt" id="archivos">
-  <div class="wrap">
-    <p class="tag"><b>06</b>Archivos</p>
-    <h2>Memoria de cálculo y hoja de Excel</h2>
-    <div class="files" style="margin-top:1.2rem">
-      <a class="file reveal" href="PROYECTO_BME_terminado.pdf" target="_blank" rel="noopener"><span class="ic">PDF</span><span><b>Memoria de cálculo</b><small>PROYECTO_BME_terminado.pdf</small></span></a>
-      <a class="file reveal" href="balance_materia_energia_AM.xlsx" download><span class="ic">XLSX</span><span><b>Hoja de cálculo</b><small>balance_materia_energia_AM.xlsx</small></span></a>
-      <a class="file reveal" href="balance_materia_energia_AMrevis.tex" target="_blank" rel="noopener"><span class="ic">TEX</span><span><b>Código LaTeX</b><small>balance_materia_energia_AMrevis.tex</small></span></a>
     </div>
   </div>
 </section>
@@ -393,8 +429,8 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 <footer>
   <div class="wrap">
     <div class="row">
-      <div class="who"><b>Wilfredo Stefano Jara Ticona</b><span class="num">20244794K</span></div>
-      <div class="who"><b>Moreno Cisneros Emerson Renildo</b></div>
+      <div class="who"><b>Jara Ticona Wilfredo Stefano</b><span class="num">20244794K</span></div>
+      <div class="who"><b>Moreno Cisneros Emerson Renildo</b><span class="num">20252699C</span></div>
     </div>
     <small>balance_materia_energia_AMrevis</small>
   </div>
@@ -406,10 +442,8 @@ footer small{display:block;margin-top:1.4rem;color:#8d8981;font-family:var(--mon
 /* ===================================================================
    ENLACES QUE TÚ COMPLETAS (pega la URL entre las comillas)
    LINK_AVANCES : carpeta de Google Drive o repositorio con tus avances
-   LINK_YOUTUBE : enlace del video de la sustentación en YouTube
    =================================================================== */
-const LINK_AVANCES = '';
-const LINK_YOUTUBE = '';
+const LINK_AVANCES = 'https://drive.google.com/drive/folders/1rIYnnW09gyNHOoqGqgrnP-gt9kWnC5gj';
 /* =================================================================== */
 
 /* ===== Modelo de balance de materia y energía (memoria de cálculo) =====
@@ -683,17 +717,10 @@ addEventListener('scroll',()=>{
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
 $$('.reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
 
-/* ---------- enlaces: avances y YouTube ---------- */
+/* ---------- enlace de avances ---------- */
 const la=$('#lnkAvances');
 if(LINK_AVANCES){la.href=LINK_AVANCES}else{la.setAttribute('aria-disabled','true');la.textContent='Enlace pendiente'}
-(function(){
-  const v=$('#video');let m,src=null;
-  if(LINK_YOUTUBE){
-    if((m=LINK_YOUTUBE.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|youtube\.com\/live\/)([\w-]{11})/)))src='https://www.youtube-nocookie.com/embed/'+m[1];
-  }
-  v.innerHTML=src?'<iframe src="'+esc(src)+'" title="Sustentación final" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'
-    :'<div class="empty"><div><svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><div>Video de YouTube pendiente</div></div></div>';
-})();
+
 
 /* =====================================================================
    DASHBOARD
@@ -1198,6 +1225,47 @@ update();
   ];
   $('#ideas').innerHTML=items.map(i=>'<article class="card reveal"><div class="big">'+i[0]+'</div><h3>'+i[1]+'</h3><p>'+i[2]+'</p></article>').join('');
   $$('#ideas .reveal').forEach(el=>io?io.observe(el):el.classList.add('in'));
+})();
+
+/* ---------- carrusel: importancia del AM ---------- */
+(function(){
+  const kb=kpis(base);
+  const tAnio=kb.amKg*8000/1000;
+  const S=[
+    ['Resinas de poliéster insaturado','El AM se condensa con glicoles y se entrecruza con estireno. El resultado es la resina que, reforzada con fibra de vidrio, se usa en cascos de embarcaciones, piezas de automóviles, tanques, tuberías y paneles de construcción. Es uno de los consumos más grandes de AM.','Fuente: Kirk-Othmer [1]; Ullmann [2]'],
+    ['1,4-butanodiol y derivados','La hidrogenación del AM conduce al 1,4-butanodiol y, desde él, al tetrahidrofurano, a la γ-butirolactona y al PBT, un plástico de ingeniería. Esa cadena llega hasta los poliuretanos y las fibras elásticas.','Fuente: Kirk-Othmer [1]; Ullmann [2]'],
+    ['Aditivos para lubricantes','Al reaccionar con poliisobutileno, el AM forma anhídridos succínicos alquenílicos, base de los dispersantes que mantienen limpios los aceites de motor.','Fuente: Ullmann [2]'],
+    ['Química fina y agroquímica','De él se obtienen los ácidos maleico, fumárico y málico, usados como acidulantes en alimentos, además de intermediarios para agroquímicos y copolímeros con estireno.','Fuente: Kirk-Othmer [1]; Ullmann [2]'],
+    ['Por qué se parte de n-butano','De los seis carbonos del benceno, dos se pierden como CO₂: la eficiencia máxima de carbono es 4/6 = 66.7 %. Con n-butano los cuatro carbonos pueden quedar en el producto. A ello se suman el menor costo de la materia prima y la toxicidad del benceno, carcinógeno reconocido.','Fuente: informe, Sección I; Kirk-Othmer [1]; Ullmann [2]'],
+    ['Lo que produce esta planta','Con 1 000 kmol/h de alimentación fresca y 2.0 % mol de n-butano, la planta recupera AM a un ritmo que, operando 8 000 h al año (supuesto), equivale a unas '+fmt(tAnio,0)+' t anuales. Además, el calor de reacción alimenta una exportación neta de vapor.','Fuente: balance del informe; las horas de operación son un supuesto de este resumen',
+      [[fmt(kb.amKg,2)+' kg/h','AM recuperado'],[fY(kb.Y),'rendimiento Y, mol/mol'],['+'+fmt(kb.net/1000,1)+' MW','balance neto de vapor']]]
+  ];
+  const trk=$('#slides'),dots=$('#slDots'),cnt=$('#slCount');
+  S.forEach((s,i)=>{
+    const a=document.createElement('article');
+    a.className='slide';a.setAttribute('role','group');a.setAttribute('aria-roledescription','diapositiva');a.setAttribute('aria-label',(i+1)+' de '+S.length);
+    a.innerHTML='<div class="sl-n">'+String(i+1).padStart(2,'0')+'</div><div><h3>'+s[0]+'</h3><p>'+s[1]+'</p>'
+      +(s[3]?'<div class="figs">'+s[3].map(f=>'<span><b>'+f[0]+'</b>'+f[1]+'</span>').join('')+'</div>':'')
+      +'<p class="src">'+s[2]+'</p></div>';
+    trk.appendChild(a);
+    const d=document.createElement('button');d.setAttribute('aria-label','Ir a la diapositiva '+(i+1));
+    d.onclick=()=>go(i);dots.appendChild(d);
+  });
+  let cur=0;
+  const smooth=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+  function go(i){i=Math.max(0,Math.min(S.length-1,i));trk.scrollTo({left:i*trk.clientWidth,behavior:smooth})}
+  function mark(){
+    if(!trk.clientWidth)return;
+    cur=Math.round(trk.scrollLeft/trk.clientWidth);
+    $$('button',dots).forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+    cnt.textContent=(cur+1)+' / '+S.length;
+  }
+  trk.addEventListener('scroll',mark,{passive:true});
+  $('#slPrev').onclick=()=>go(cur-1);
+  $('#slNext').onclick=()=>go(cur+1);
+  trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+  addEventListener('resize',()=>trk.scrollTo({left:cur*trk.clientWidth}));
+  mark();
 })();
 
 /* ---------- barra inferior en móvil ---------- */
